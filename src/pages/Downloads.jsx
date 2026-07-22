@@ -14,25 +14,19 @@ export default function Downloads() {
   return (
     <div>
       {/* ===== PAGE HEADER ===== */}
-      <section className="relative pt-32 pb-20 bg-gradient-to-br from-primary-dark via-primary to-secondary-dark overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 right-20 w-72 h-72 bg-secondary-light rounded-full blur-3xl" />
-          <div className="absolute bottom-10 left-10 w-96 h-96 bg-accent rounded-full blur-3xl" />
-        </div>
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="page-header">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-white/15 text-white text-sm font-medium mb-4">
-              Download
-            </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white font-display">
+            <span className="section-label">Download</span>
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mt-2">
               Pusat Download
             </h1>
-            <div className="w-20 h-1.5 bg-accent rounded-full mx-auto mt-6" />
-            <p className="mt-6 text-white/70 max-w-2xl mx-auto text-lg">
+            <div className="section-divider mt-3" />
+            <p className="mt-4 text-gray-500 max-w-2xl mx-auto">
               Unduh dokumen dan informasi penting TK Melati dengan mudah
             </p>
           </motion.div>
@@ -88,7 +82,7 @@ export default function Downloads() {
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.3, delay: i * 0.05 }}
-                    className="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-gray-100 flex flex-col"
+                    className="bg-white rounded-2xl p-6 shadow-md hover:shadow-md transition-all duration-300 hover:-translate-y-1 border border-gray-100 flex flex-col"
                   >
                     {/* Icon */}
                     <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-red-400 to-rose-500 flex items-center justify-center shadow-lg mb-4">
@@ -119,7 +113,7 @@ export default function Downloads() {
                         e.preventDefault();
                         alert(`Download dimulai: ${item.title}`);
                       }}
-                      className="w-full py-2.5 rounded-xl bg-gradient-to-r from-primary to-secondary text-white text-sm font-medium shadow-lg shadow-primary/20 hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2 hover:-translate-y-0.5"
+                      className="w-full py-2.5 rounded-xl bg-gradient-to-r from-primary to-secondary text-white text-sm font-medium shadow-lg shadow-primary/20 hover:shadow-md transition-all duration-300 flex items-center justify-center gap-2 hover:-translate-y-0.5"
                     >
                       <FaDownload />
                       Download

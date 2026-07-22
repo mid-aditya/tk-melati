@@ -35,25 +35,19 @@ export default function News() {
   return (
     <div>
       {/* ===== PAGE HEADER ===== */}
-      <section className="relative pt-32 pb-20 bg-gradient-to-br from-primary-dark via-primary to-secondary-dark overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 right-20 w-72 h-72 bg-accent rounded-full blur-3xl" />
-          <div className="absolute bottom-10 left-10 w-96 h-96 bg-white rounded-full blur-3xl" />
-        </div>
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="page-header">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-white/15 text-white text-sm font-medium mb-4">
-              Berita
-            </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white font-display">
+            <span className="section-label">Berita</span>
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mt-2">
               Berita & Artikel
             </h1>
-            <div className="w-20 h-1.5 bg-accent rounded-full mx-auto mt-6" />
-            <p className="mt-6 text-white/70 max-w-2xl mx-auto text-lg">
+            <div className="section-divider mt-3" />
+            <p className="mt-4 text-gray-500 max-w-2xl mx-auto">
               Informasi terbaru seputar kegiatan dan perkembangan TK Melati
             </p>
           </motion.div>
@@ -138,7 +132,7 @@ export default function News() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.95 }}
                     transition={{ duration: 0.4, delay: i * 0.06 }}
-                    className="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 border border-gray-100"
+                    className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-md transition-all duration-500 border border-gray-100"
                   >
                     {/* Card Header */}
                     <div className="flex flex-col md:flex-row">

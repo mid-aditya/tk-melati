@@ -35,25 +35,19 @@ export default function Profile() {
   return (
     <div>
       {/* ===== PAGE HEADER ===== */}
-      <section className="relative pt-32 pb-20 bg-gradient-to-br from-primary-dark via-primary to-secondary-dark overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 right-20 w-72 h-72 bg-accent rounded-full blur-3xl" />
-          <div className="absolute bottom-10 left-10 w-96 h-96 bg-white rounded-full blur-3xl" />
-        </div>
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="page-header">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-white/15 text-white text-sm font-medium mb-4">
-              Tentang Kami
-            </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white font-display">
+            <span className="section-label">Tentang Kami</span>
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mt-2">
               Profil TK Melati
             </h1>
-            <div className="w-20 h-1.5 bg-accent rounded-full mx-auto mt-6" />
-            <p className="mt-6 text-white/70 max-w-2xl mx-auto text-lg">
+            <div className="section-divider mt-3" />
+            <p className="mt-4 text-gray-500 max-w-2xl mx-auto">
               {vision}
             </p>
           </motion.div>
@@ -70,13 +64,13 @@ export default function Profile() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+            <span className="section-label">
               Perjalanan Kami
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 font-display">
+            <h2 className="section-title mt-2">
               Sejarah TK Melati
             </h2>
-            <div className="section-divider mt-4" />
+            <div className="section-divider mt-3" />
           </motion.div>
 
           <div className="relative max-w-4xl mx-auto">
@@ -101,7 +95,7 @@ export default function Profile() {
 
                   {/* Content */}
                   <div className={`ml-12 md:ml-0 md:w-[calc(50%-30px)] ${isLeft ? 'md:pr-8 md:text-right' : 'md:pl-8'}`}>
-                    <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100">
+                    <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-md transition-all duration-300 border border-gray-100">
                       <span className="inline-block px-3 py-1 rounded-lg bg-primary/10 text-primary font-bold text-sm mb-2">
                         {item.year}
                       </span>
@@ -126,7 +120,7 @@ export default function Profile() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="bg-gradient-to-br from-sky to-white rounded-3xl p-8 lg:p-10 shadow-lg border border-primary/10"
+              className="bg-gradient-to-br from-sky to-white rounded-xl p-8 lg:p-10 shadow-lg border border-primary/10"
             >
               <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center mb-6 shadow-lg">
                 <FaBullseye className="text-2xl text-white" />
@@ -180,11 +174,11 @@ export default function Profile() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-gray-100"
+            className="bg-white rounded-xl p-8 md:p-12 shadow-xl border border-gray-100"
           >
             <div className="flex flex-col md:flex-row gap-8 items-start">
               {/* Photo placeholder */}
-              <div className="w-32 h-32 md:w-40 md:h-40 rounded-3xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white shrink-0 shadow-2xl">
+              <div className="w-32 h-32 md:w-40 md:h-40 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white shrink-0 shadow-lg">
                 <FaUserTie className="text-5xl" />
               </div>
               <div className="flex-1">
@@ -219,10 +213,10 @@ export default function Profile() {
             <span className="inline-block px-4 py-1.5 rounded-full bg-secondary/10 text-secondary text-sm font-medium mb-4">
               Struktur Organisasi
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 font-display">
+            <h2 className="section-title mt-2">
               Struktur Organisasi Sekolah
             </h2>
-            <div className="section-divider mt-4" />
+            <div className="section-divider mt-3" />
           </motion.div>
 
           <div className="max-w-4xl mx-auto">
@@ -321,13 +315,13 @@ export default function Profile() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+            <span className="section-label">
               Tenaga Pendidik
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 font-display">
+            <h2 className="section-title mt-2">
               Guru & Tenaga Pendidik
             </h2>
-            <div className="section-divider mt-4" />
+            <div className="section-divider mt-3" />
             <p className="mt-4 text-gray-500 max-w-2xl mx-auto">
               Tenaga pendidik profesional yang berdedikasi tinggi dalam mendampingi tumbuh kembang anak
             </p>
@@ -341,10 +335,10 @@ export default function Profile() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.06 }}
-                className="group bg-white rounded-3xl p-6 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-gray-100 text-center"
+                className="group bg-white rounded-xl p-6 shadow-lg hover:shadow-lg transition-all duration-500 hover:-translate-y-1 border border-gray-100 text-center"
               >
                 {/* Avatar placeholder */}
-                <div className="w-24 h-24 mx-auto rounded-2xl bg-gradient-to-br from-primary-light to-secondary-light flex items-center justify-center mb-4 shadow-lg group-hover:shadow-xl transition-all">
+                <div className="w-24 h-24 mx-auto rounded-2xl bg-gradient-to-br from-primary-light to-secondary-light flex items-center justify-center mb-4 shadow-lg group-hover:shadow-md transition-all">
                   <FaUserTie className="text-4xl text-white" />
                 </div>
                 <h3 className="font-bold text-gray-800 font-display text-base">{teacher.name}</h3>
@@ -384,10 +378,10 @@ export default function Profile() {
             <span className="inline-block px-4 py-1.5 rounded-full bg-accent/10 text-accent text-sm font-medium mb-4">
               Fasilitas
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 font-display">
+            <h2 className="section-title mt-2">
               Fasilitas Kami
             </h2>
-            <div className="section-divider mt-4" />
+            <div className="section-divider mt-3" />
             <p className="mt-4 text-gray-500 max-w-2xl mx-auto">
               Lingkungan belajar yang nyaman, aman, dan mendukung perkembangan anak
             </p>
@@ -403,10 +397,10 @@ export default function Profile() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: i * 0.06 }}
-                  className="group bg-cream rounded-3xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-gray-100"
+                  className="group bg-cream rounded-xl p-6 hover:shadow-md hover:-translate-y-1 transition-all duration-300 border border-gray-100"
                 >
                   <div className="flex items-center gap-4 mb-4">
-                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all">
+                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-lg group-hover:shadow-md transition-all">
                       <Icon className="text-xl text-white" />
                     </div>
                     <h3 className="text-lg font-bold text-gray-800 font-display">{facility.name}</h3>

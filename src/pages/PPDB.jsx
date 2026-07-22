@@ -74,63 +74,18 @@ export default function PPDB() {
   return (
     <div>
       {/* ===== HERO SECTION ===== */}
-      <section className="relative pt-32 pb-20 bg-gradient-to-br from-primary-dark via-primary to-secondary-dark overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 right-20 w-72 h-72 bg-secondary-light rounded-full blur-3xl" />
-          <div className="absolute bottom-10 left-10 w-96 h-96 bg-accent rounded-full blur-3xl" />
-        </div>
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="page-header">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center"
+            transition={{ duration: 0.5 }}
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-white/15 text-white text-sm font-medium mb-4">
-              Penerimaan Peserta Didik Baru
-            </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white font-display">
+            <span className="section-label">Penerimaan Peserta Didik Baru</span>
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mt-2">
               PPDB {ppdbData.currentYear}
             </h1>
-            <div className="w-20 h-1.5 bg-accent rounded-full mx-auto mt-6 mb-6" />
-            <p className="text-white/70 max-w-3xl mx-auto text-lg">
-              Selamat datang di Penerimaan Peserta Didik Baru TK Melati. Bergabunglah dengan kami
-              untuk memberikan pendidikan terbaik bagi buah hati Anda dalam lingkungan yang ceria,
-              islami, dan penuh kasih sayang.
-            </p>
-
-            <div className="flex flex-wrap justify-center gap-6 mt-10">
-              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/10 min-w-[160px]">
-                <p className="text-3xl font-bold text-white font-display">{ppdbData.quota}</p>
-                <p className="text-white/60 text-sm mt-1">Kuota Tersedia</p>
-              </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/10 min-w-[160px]">
-                <p className="text-3xl font-bold text-accent font-display">{ppdbData.registered}</p>
-                <p className="text-white/60 text-sm mt-1">Pendaftar</p>
-              </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/10 min-w-[200px]">
-                <p className="text-lg font-bold text-white font-display">
-                  <FaRegClock className="inline mr-2 text-accent" />
-                  {ppdbData.registrationPeriod}
-                </p>
-                <p className="text-white/60 text-sm mt-1">Periode Pendaftaran</p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap justify-center gap-4 mt-10">
-              <button
-                onClick={() => setShowForm(true)}
-                className="inline-flex items-center gap-2 px-8 py-3.5 bg-accent hover:bg-accent-light text-white font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-accent/30 hover:shadow-xl hover:shadow-accent/40 hover:-translate-y-0.5"
-              >
-                <FaUserGraduate /> Daftar Sekarang
-              </button>
-              <a
-                href="#status"
-                className="inline-flex items-center gap-2 px-8 py-3.5 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl border border-white/20 transition-all duration-300"
-              >
-                <FaSearch /> Cek Status Pendaftaran
-              </a>
-            </div>
+            <div className="section-divider mt-3" />
           </motion.div>
         </div>
       </section>
@@ -145,13 +100,13 @@ export default function PPDB() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+            <span className="section-label">
               Alur Pendaftaran
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 font-display">
+            <h2 className="section-title mt-2">
               Langkah-Langkah Pendaftaran
             </h2>
-            <div className="section-divider mt-4" />
+            <div className="section-divider mt-3" />
             <p className="text-gray-500 max-w-2xl mx-auto mt-4">
               Ikuti langkah-langkah berikut untuk mendaftarkan buah hati Anda di TK Melati
             </p>
@@ -176,7 +131,7 @@ export default function PPDB() {
                     className={`flex flex-col lg:flex-row items-center gap-6 lg:gap-0 ${i > 0 ? 'lg:mt-12' : ''}`}
                   >
                     <div className={`w-full lg:w-[calc(50%-30px)] ${isLeft ? 'lg:text-right lg:pr-8' : 'lg:text-left lg:pl-8 lg:ml-auto'}`}>
-                      <div className={`bg-white rounded-2xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 ${isLeft ? 'lg:mr-0' : 'lg:ml-0'}`}>
+                      <div className={`bg-white rounded-2xl p-6 shadow-lg border border-gray-100 hover:shadow-md transition-all duration-300 ${isLeft ? 'lg:mr-0' : 'lg:ml-0'}`}>
                         <div className={`flex items-center gap-4 mb-2 ${isLeft ? 'lg:flex-row-reverse' : ''}`}>
                           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center shrink-0 shadow-md">
                             <Icon className="text-white text-lg" />
@@ -216,10 +171,10 @@ export default function PPDB() {
             <span className="inline-block px-4 py-1.5 rounded-full bg-secondary/10 text-secondary text-sm font-medium mb-4">
               Persyaratan
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 font-display">
+            <h2 className="section-title mt-2">
               Persyaratan Pendaftaran
             </h2>
-            <div className="section-divider mt-4" />
+            <div className="section-divider mt-3" />
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -256,10 +211,10 @@ export default function PPDB() {
             <span className="inline-block px-4 py-1.5 rounded-full bg-accent/10 text-accent text-sm font-medium mb-4">
               Biaya Pendidikan
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 font-display">
+            <h2 className="section-title mt-2">
               Tabel Biaya Pendidikan
             </h2>
-            <div className="section-divider mt-4" />
+            <div className="section-divider mt-3" />
           </motion.div>
 
           <motion.div
@@ -267,7 +222,7 @@ export default function PPDB() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden"
+            className="bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden"
           >
             <div className="bg-gradient-to-r from-accent to-warm p-6 text-white">
               <div className="flex items-center gap-3">
@@ -317,13 +272,13 @@ export default function PPDB() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+            <span className="section-label">
               Formulir Pendaftaran
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 font-display">
+            <h2 className="section-title mt-2">
               Pendaftaran Online
             </h2>
-            <div className="section-divider mt-4" />
+            <div className="section-divider mt-3" />
             <p className="text-gray-500 max-w-2xl mx-auto mt-4">
               Isi formulir di bawah untuk mendaftarkan buah hati Anda secara online
             </p>
@@ -336,7 +291,7 @@ export default function PPDB() {
               viewport={{ once: true }}
               className="text-center"
             >
-              <div className="bg-cream rounded-3xl p-12 border border-gray-100 max-w-lg mx-auto">
+              <div className="bg-cream rounded-xl p-12 border border-gray-100 max-w-lg mx-auto">
                 <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center mx-auto mb-6 shadow-lg">
                   <FaUserGraduate className="text-4xl text-white" />
                 </div>
@@ -346,7 +301,7 @@ export default function PPDB() {
                 </p>
                 <button
                   onClick={() => setShowForm(true)}
-                  className="inline-flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-xl transition-all duration-300 shadow-lg hover:shadow-md hover:-translate-y-0.5"
                 >
                   <FaArrowRight /> Mulai Pendaftaran
                 </button>
@@ -356,7 +311,7 @@ export default function PPDB() {
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="bg-mint/30 rounded-3xl p-12 text-center border border-secondary/20 max-w-lg mx-auto"
+              className="bg-mint/30 rounded-xl p-12 text-center border border-secondary/20 max-w-lg mx-auto"
             >
               <div className="w-20 h-20 rounded-full bg-secondary/10 flex items-center justify-center mx-auto mb-6">
                 <FaCheckCircle className="text-5xl text-secondary" />
@@ -375,7 +330,7 @@ export default function PPDB() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
               onSubmit={handleSubmit}
-              className="bg-cream rounded-3xl p-8 md:p-12 shadow-xl border border-gray-100"
+              className="bg-cream rounded-xl p-8 md:p-12 shadow-xl border border-gray-100"
             >
               <div className="grid md:grid-cols-2 gap-6">
                 {/* Nama Anak */}
@@ -557,7 +512,7 @@ export default function PPDB() {
               <div className="mt-8 text-center">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 px-10 py-3.5 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 text-base"
+                  className="inline-flex items-center gap-2 px-10 py-3.5 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-xl transition-all duration-300 shadow-lg hover:shadow-md hover:-translate-y-0.5 text-base"
                 >
                   <FaPaperPlane /> Daftar Sekarang
                 </button>
@@ -580,16 +535,16 @@ export default function PPDB() {
             <span className="inline-block px-4 py-1.5 rounded-full bg-warm/10 text-warm text-sm font-medium mb-4">
               Unggah Berkas
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 font-display">
+            <h2 className="section-title mt-2">
               Upload Persyaratan
             </h2>
-            <div className="section-divider mt-4" />
+            <div className="section-divider mt-3" />
             <p className="text-gray-500 max-w-2xl mx-auto mt-4">
               Unggah dokumen persyaratan pendaftaran dalam format PDF/JPG/PNG (maks. 2MB per file)
             </p>
           </motion.div>
 
-          <div className="bg-white rounded-3xl p-8 md:p-10 shadow-xl border border-gray-100">
+          <div className="bg-white rounded-xl p-8 md:p-10 shadow-xl border border-gray-100">
             <div className="space-y-5">
               {[
                 { label: 'Akte Kelahiran', hint: 'Scan akte kelahiran (PDF/JPG)' },
@@ -646,10 +601,10 @@ export default function PPDB() {
             <span className="inline-block px-4 py-1.5 rounded-full bg-secondary/10 text-secondary text-sm font-medium mb-4">
               Pembayaran
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 font-display">
+            <h2 className="section-title mt-2">
               Metode Pembayaran
             </h2>
-            <div className="section-divider mt-4" />
+            <div className="section-divider mt-3" />
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -687,13 +642,13 @@ export default function PPDB() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+            <span className="section-label">
               Lacak Status
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 font-display">
+            <h2 className="section-title mt-2">
               Cek Status Pendaftaran
             </h2>
-            <div className="section-divider mt-4" />
+            <div className="section-divider mt-3" />
             <p className="text-gray-500 max-w-2xl mx-auto mt-4">
               Masukkan NIS (Nomor Induk Siswa) untuk mengecek status pendaftaran Anda
             </p>
@@ -704,7 +659,7 @@ export default function PPDB() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="bg-white rounded-3xl p-8 md:p-10 shadow-xl border border-gray-100"
+            className="bg-white rounded-xl p-8 md:p-10 shadow-xl border border-gray-100"
           >
             <form onSubmit={handleStatusSearch} className="flex flex-col sm:flex-row gap-4">
               <div className="flex-1 relative">

@@ -68,25 +68,19 @@ export default function Contact() {
   return (
     <div>
       {/* ===== PAGE HEADER ===== */}
-      <section className="relative pt-32 pb-20 bg-gradient-to-br from-primary-dark via-primary to-secondary-dark overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 right-20 w-72 h-72 bg-secondary-light rounded-full blur-3xl" />
-          <div className="absolute bottom-10 left-10 w-96 h-96 bg-accent rounded-full blur-3xl" />
-        </div>
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="page-header">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-white/15 text-white text-sm font-medium mb-4">
-              Kontak
-            </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white font-display">
+            <span className="section-label">Kontak</span>
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mt-2">
               Hubungi Kami
             </h1>
-            <div className="w-20 h-1.5 bg-accent rounded-full mx-auto mt-6" />
-            <p className="mt-6 text-white/70 max-w-2xl mx-auto text-lg">
+            <div className="section-divider mt-3" />
+            <p className="mt-4 text-gray-500 max-w-2xl mx-auto">
               Kami senang mendengar dari Anda. Hubungi kami untuk informasi lebih lanjut
             </p>
           </motion.div>
@@ -105,7 +99,7 @@ export default function Contact() {
                 viewport={{ once: true }}
                 custom={i}
                 variants={fadeUp}
-                className={`${info.bgLight} rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-white/60`}
+                className={`${info.bgLight} rounded-2xl p-6 shadow-md hover:shadow-md transition-all duration-300 hover:-translate-y-1 border border-white/60`}
               >
                 <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${info.gradient} flex items-center justify-center shadow-lg mb-4`}>
                   <info.icon className="text-white" />
@@ -204,7 +198,7 @@ export default function Contact() {
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-medium shadow-lg shadow-primary/20 hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-center gap-2"
+                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-medium shadow-lg shadow-primary/20 hover:shadow-md transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-center gap-2"
                 >
                   {submitted ? (
                     <>
@@ -241,7 +235,7 @@ export default function Contact() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className={`w-12 h-12 rounded-xl ${social.color} flex items-center justify-center text-white shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1`}
+                  className={`w-12 h-12 rounded-xl ${social.color} flex items-center justify-center text-white shadow-md hover:shadow-md transition-all duration-300 hover:-translate-y-1`}
                 >
                   <social.icon />
                 </a>
@@ -256,7 +250,7 @@ export default function Contact() {
         href={`https://wa.me/${siteConfig.whatsapp.replace(/[^0-9]/g, '')}?text=Halo%20TK%20Melati%2C%20saya%20ingin%20bertanya`}
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center text-white shadow-xl hover:shadow-2xl hover:scale-110 transition-all duration-300 animate-bounce"
+        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center text-white shadow-xl hover:shadow-lg hover:scale-110 transition-all duration-300 animate-bounce"
         aria-label="WhatsApp"
       >
         <FaWhatsapp className="text-2xl" />

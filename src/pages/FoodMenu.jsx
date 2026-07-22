@@ -62,28 +62,18 @@ export default function FoodMenu() {
   return (
     <div>
       {/* ===== HERO SECTION ===== */}
-      <section className="relative pt-32 pb-20 bg-gradient-to-br from-primary-dark via-primary to-secondary-dark overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 right-20 w-72 h-72 bg-accent rounded-full blur-3xl" />
-          <div className="absolute bottom-10 left-10 w-96 h-96 bg-secondary-light rounded-full blur-3xl" />
-        </div>
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="page-header">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-white/15 text-white text-sm font-medium mb-4">
-              Menu Makanan
-            </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white font-display">
+            <span className="section-label">Menu Makanan</span>
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mt-2">
               Menu Makanan Mingguan
             </h1>
-            <div className="w-20 h-1.5 bg-accent rounded-full mx-auto mt-6 mb-6" />
-            <p className="text-white/70 max-w-2xl mx-auto text-lg">
-              Kami menyediakan makanan sehat, bergizi, dan bervariasi untuk mendukung tumbuh kembang
-              buah hati Anda
-            </p>
+            <div className="section-divider mt-3" />
           </motion.div>
         </div>
       </section>
@@ -126,13 +116,13 @@ export default function FoodMenu() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+            <span className="section-label">
               Jadwal Menu
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 font-display">
+            <h2 className="section-title mt-2">
               Menu Makanan Minggu Ini
             </h2>
-            <div className="section-divider mt-4" />
+            <div className="section-divider mt-3" />
             <p className="text-gray-500 max-w-2xl mx-auto mt-4">
               Menu disusun oleh ahli gizi untuk memastikan kebutuhan nutrisi anak terpenuhi
             </p>
@@ -143,7 +133,7 @@ export default function FoodMenu() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden"
+            className="bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden"
           >
             <div className="bg-gradient-to-r from-primary to-secondary p-6 text-white">
               <div className="flex items-center gap-3">
@@ -223,7 +213,7 @@ export default function FoodMenu() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0 }}
-              className="bg-cream rounded-3xl p-8 border border-gray-100"
+              className="bg-cream rounded-xl p-8 border border-gray-100"
             >
               <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-accent to-warm flex items-center justify-center mb-4 shadow-md">
                 <FaLeaf className="text-white text-lg" />
@@ -241,7 +231,7 @@ export default function FoodMenu() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="bg-cream rounded-3xl p-8 border border-gray-100"
+              className="bg-cream rounded-xl p-8 border border-gray-100"
             >
               <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-secondary to-secondary-light flex items-center justify-center mb-4 shadow-md">
                 <FaUtensils className="text-white text-lg" />

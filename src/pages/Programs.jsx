@@ -17,27 +17,18 @@ export default function Programs() {
   return (
     <div>
       {/* ===== PAGE HEADER ===== */}
-      <section className="relative pt-32 pb-20 bg-gradient-to-br from-primary-dark via-primary to-secondary-dark overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 right-20 w-72 h-72 bg-secondary-light rounded-full blur-3xl" />
-          <div className="absolute bottom-10 left-10 w-96 h-96 bg-accent rounded-full blur-3xl" />
-        </div>
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="page-header">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-white/15 text-white text-sm font-medium mb-4">
-              Program Pendidikan
-            </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white font-display">
+            <span className="section-label">Program Pendidikan</span>
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mt-2">
               Program Belajar
             </h1>
-            <div className="w-20 h-1.5 bg-accent rounded-full mx-auto mt-6 mb-6" />
-            <p className="text-white/70 max-w-2xl mx-auto text-lg">
-              Program pendidikan yang dirancang sesuai dengan tahapan tumbuh kembang anak usia dini
-            </p>
+            <div className="section-divider mt-3" />
           </motion.div>
         </div>
       </section>
@@ -80,10 +71,10 @@ export default function Programs() {
             <span className="inline-block px-4 py-1.5 rounded-full bg-secondary/10 text-secondary text-sm font-medium mb-4">
               Kegiatan Harian
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 font-display">
+            <h2 className="section-title mt-2">
               Jadwal Kegiatan Harian
             </h2>
-            <div className="section-divider mt-4" />
+            <div className="section-divider mt-3" />
           </motion.div>
 
           {/* Activity tabs */}
@@ -124,10 +115,10 @@ export default function Programs() {
             <span className="inline-block px-4 py-1.5 rounded-full bg-accent/10 text-accent text-sm font-medium mb-4">
               Perbandingan
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 font-display">
+            <h2 className="section-title mt-2">
               Program Lengkap
             </h2>
-            <div className="section-divider mt-4" />
+            <div className="section-divider mt-3" />
           </motion.div>
 
           <div className="grid md:grid-cols-3 gap-8">
@@ -138,7 +129,7 @@ export default function Programs() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.12 }}
-                className="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-gray-100"
+                className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-lg transition-all duration-500 hover:-translate-y-1 border border-gray-100"
               >
                 {/* Header */}
                 <div className="bg-gradient-to-r from-primary to-secondary p-6 text-white text-center">
@@ -219,7 +210,7 @@ function AnimatedProgramDetail({ program, index }) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-gray-100"
+      className="bg-white rounded-xl p-8 md:p-12 shadow-xl border border-gray-100"
     >
       <div className="grid lg:grid-cols-2 gap-10">
         {/* Left */}
@@ -303,7 +294,7 @@ function AnimatedActivityTable({ program, index }) {
       transition={{ duration: 0.5 }}
       id="jadwal"
     >
-      <div className="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden">
+      <div className="bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden">
         <div className="bg-gradient-to-r from-primary to-secondary p-6 text-white">
           <div className="flex items-center gap-3">
             <FaClock className="text-2xl" />

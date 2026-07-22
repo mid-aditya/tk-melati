@@ -50,25 +50,19 @@ export default function Gallery() {
   return (
     <div>
       {/* ===== PAGE HEADER ===== */}
-      <section className="relative pt-32 pb-20 bg-gradient-to-br from-primary-dark via-primary to-secondary-dark overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 right-20 w-72 h-72 bg-accent rounded-full blur-3xl" />
-          <div className="absolute bottom-10 left-10 w-96 h-96 bg-white rounded-full blur-3xl" />
-        </div>
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="page-header">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-white/15 text-white text-sm font-medium mb-4">
-              Galeri
-            </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white font-display">
+            <span className="section-label">Galeri</span>
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mt-2">
               Galeri Kegiatan
             </h1>
-            <div className="w-20 h-1.5 bg-accent rounded-full mx-auto mt-6" />
-            <p className="mt-6 text-white/70 max-w-2xl mx-auto text-lg">
+            <div className="section-divider mt-3" />
+            <p className="mt-4 text-gray-500 max-w-2xl mx-auto">
               Momen-momen berharga dalam perjalanan belajar di TK Melati
             </p>
           </motion.div>
@@ -134,7 +128,7 @@ export default function Gallery() {
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.3, delay: i * 0.04 }}
-                    className="group relative rounded-2xl overflow-hidden bg-gradient-to-br from-primary/10 to-secondary/10 shadow-md cursor-pointer hover:shadow-2xl hover:-translate-y-1 transition-all duration-500"
+                    className="group relative rounded-2xl overflow-hidden bg-gradient-to-br from-primary/10 to-secondary/10 shadow-md cursor-pointer hover:shadow-lg hover:-translate-y-1 transition-all duration-500"
                     onClick={() => openLightbox(item)}
                   >
                     {/* Image placeholder */}
@@ -215,7 +209,7 @@ export default function Gallery() {
               className="relative max-w-3xl w-full"
             >
               {/* Image area */}
-              <div className="rounded-3xl overflow-hidden bg-gradient-to-br from-primary/20 to-secondary/20 shadow-2xl">
+              <div className="rounded-xl overflow-hidden bg-gradient-to-br from-primary/20 to-secondary/20 shadow-lg">
                 <div className="aspect-video flex flex-col items-center justify-center">
                   <FaImage className="text-8xl text-gray-400 mb-4" />
                   <p className="text-gray-400 font-medium">{selectedItem.title}</p>

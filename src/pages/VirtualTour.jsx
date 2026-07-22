@@ -44,28 +44,18 @@ export default function VirtualTour() {
   return (
     <div>
       {/* ===== HERO SECTION ===== */}
-      <section className="relative pt-32 pb-20 bg-gradient-to-br from-primary-dark via-primary to-secondary-dark overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 right-20 w-72 h-72 bg-accent rounded-full blur-3xl" />
-          <div className="absolute bottom-10 left-10 w-96 h-96 bg-secondary-light rounded-full blur-3xl" />
-        </div>
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="page-header">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-white/15 text-white text-sm font-medium mb-4">
-              Virtual Tour
-            </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white font-display">
+            <span className="section-label">Virtual Tour</span>
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mt-2">
               Jelajahi TK Melati
             </h1>
-            <div className="w-20 h-1.5 bg-accent rounded-full mx-auto mt-6 mb-6" />
-            <p className="text-white/70 max-w-2xl mx-auto text-lg">
-              Rasakan suasana lingkungan belajar TK Melati secara virtual. Jelajahi setiap sudut
-              sekolah dari mana saja.
-            </p>
+            <div className="section-divider mt-3" />
           </motion.div>
         </div>
       </section>
@@ -80,13 +70,13 @@ export default function VirtualTour() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+            <span className="section-label">
               Lingkungan Sekolah
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 font-display">
+            <h2 className="section-title mt-2">
               Jelajahi Setiap Sudut Sekolah
             </h2>
-            <div className="section-divider mt-4" />
+            <div className="section-divider mt-3" />
             <p className="text-gray-500 max-w-2xl mx-auto mt-4">
               Klik salah satu area untuk melihat tampilan lebih detail
             </p>
@@ -104,7 +94,7 @@ export default function VirtualTour() {
                   viewport={{ once: true }}
                   variants={fadeUp}
                   onClick={() => openLightbox(scene)}
-                  className="group cursor-pointer bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-gray-100"
+                  className="group cursor-pointer bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-lg transition-all duration-500 hover:-translate-y-1 border border-gray-100"
                 >
                   {/* Image */}
                   <div className="relative h-48 overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200">
@@ -171,7 +161,7 @@ export default function VirtualTour() {
             </p>
             <a
               href="/kontak"
-              className="inline-flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-xl transition-all duration-300 shadow-lg hover:shadow-md hover:-translate-y-0.5"
             >
               <FaCompass /> Jadwalkan Kunjungan
             </a>
@@ -195,7 +185,7 @@ export default function VirtualTour() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="relative max-w-4xl w-full max-h-[90vh] bg-white rounded-3xl overflow-hidden shadow-2xl"
+              className="relative max-w-4xl w-full max-h-[90vh] bg-white rounded-xl overflow-hidden shadow-lg"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Close button */}
