@@ -57,11 +57,10 @@ export default function Gallery() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <span className="section-label">Galeri</span>
+            <span className="section-eyebrow">Galeri</span>
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mt-2">
               Galeri Kegiatan
             </h1>
-            <div className="section-divider mt-3" />
             <p className="mt-4 text-gray-500 max-w-2xl mx-auto">
               Momen-momen berharga dalam perjalanan belajar di TK Melati
             </p>

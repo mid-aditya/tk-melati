@@ -1,17 +1,18 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaSearch, FaCalendarAlt, FaUser, FaTag, FaTimes, FaImage, FaChevronDown, FaClock } from 'react-icons/fa';
-import { newsCategories, newsArticles } from '../data';
+import { FaSearch, FaCalendarAlt, FaUser, FaTag, FaTimes, FaImage, FaChevronDown } from 'react-icons/fa';
+import { newsCategories } from '../data';
+import { useApi } from '../hooks/useApi';
+import { getNews } from '../api';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.5, delay: i * 0.06, ease: 'easeOut' } }),
-};
 
 export default function News() {
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedId, setExpandedId] = useState(null);
+  const { data: newsData } = useApi(() => getNews());
+
+  const newsArticles = Array.isArray(newsData) ? newsData : [];
 
   const filteredArticles = useMemo(() => {
     return newsArticles.filter((article) => {
@@ -21,12 +22,11 @@ export default function News() {
       return (
         matchesCategory &&
         (article.title.toLowerCase().includes(q) ||
-          article.excerpt.toLowerCase().includes(q) ||
-          article.content.toLowerCase().includes(q) ||
-          article.tags?.some((tag) => tag.toLowerCase().includes(q)))
+          article.excerpt?.toLowerCase().includes(q) ||
+          article.tags?.some((tag) => String(tag).toLowerCase().includes(q)))
       );
     });
-  }, [activeCategory, searchQuery]);
+  }, [activeCategory, searchQuery, newsArticles]);
 
   const toggleExpand = (id) => {
     setExpandedId((prev) => (prev === id ? null : id));
@@ -42,11 +42,10 @@ export default function News() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <span className="section-label">Berita</span>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mt-2">
+            <span className="section-eyebrow">Berita</span>
+            <h1 className="text-3xl md:text-4xl lg:text-5xl mt-2 leading-tight" style={{ fontFamily: 'var(--font-display)' }}>
               Berita & Artikel
             </h1>
-            <div className="section-divider mt-3" />
             <p className="mt-4 text-gray-500 max-w-2xl mx-auto">
               Informasi terbaru seputar kegiatan dan perkembangan TK Melati
             </p>

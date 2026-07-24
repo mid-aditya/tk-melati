@@ -40,11 +40,10 @@ export default function FAQ() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <span className="section-label">FAQ</span>
+            <span className="section-eyebrow">FAQ</span>
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mt-2">
               Pertanyaan Umum
             </h1>
-            <div className="section-divider mt-3" />
             <p className="mt-4 text-gray-500 max-w-2xl mx-auto">
               Temukan jawaban untuk pertanyaan yang sering diajukan tentang TK Melati
             </p>

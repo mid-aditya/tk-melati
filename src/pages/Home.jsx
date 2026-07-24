@@ -2,18 +2,44 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  FaArrowRight, FaChevronDown, FaStar, FaQuoteLeft,
-  FaCalendarAlt, FaUser, FaLeaf, FaGraduationCap, FaImage,
+  FaArrowRight, FaStar, FaQuoteLeft, FaUser, FaLeaf,
 } from 'react-icons/fa';
-import { heroContent, programs, newsArticles, galleryItems, testimonials } from '../data';
+import { heroContent } from '../data';
+import { useApi } from '../hooks/useApi';
+import { getNews, getPrograms, getTestimonials, getGalleryItems } from '../api';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.5, delay: i * 0.1, ease: 'easeOut' } }),
-};
+
+function NewsSkeleton() {
+  return (
+    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {[1, 2, 3].map((i) => (
+        <div key={i} className="border border-gray-200">
+          <div className="h-48 skeleton" />
+          <div className="p-5 space-y-3">
+            <div className="h-3 w-1/3 skeleton" />
+            <div className="h-5 w-full skeleton" />
+            <div className="h-4 w-2/3 skeleton" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export default function Home() {
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
+  const { data: newsData, loading: newsLoading } = useApi(() => getNews());
+  const { data: programsData } = useApi(() => getPrograms());
+  const { data: testimonialsData } = useApi(() => getTestimonials());
+  const { data: galleryData } = useApi(() => getGalleryItems());
+
+  const news = Array.isArray(newsData) ? newsData : [];
+  const programs = Array.isArray(programsData) ? programsData : [];
+  const testimonials = Array.isArray(testimonialsData) ? testimonialsData : [];
+  const gallery = Array.isArray(galleryData) ? galleryData : [];
+  const featuredPrograms = programs.slice(0, 3);
+  const latestNews = news.slice(0, 3);
+  const galleryPreviews = gallery.slice(0, 6);
 
   useEffect(() => {
     if (!testimonials.length) return;
@@ -21,52 +47,40 @@ export default function Home() {
       setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
     }, 5000);
     return () => clearInterval(timer);
-  }, []);
-
-  const featuredPrograms = programs.slice(0, 3);
-  const latestNews = newsArticles.slice(0, 3);
-  const galleryPreviews = galleryItems.slice(0, 6);
+  }, [testimonials.length]);
 
   return (
     <div>
       {/* ===== HERO ===== */}
-      <section className="relative min-h-screen flex items-center bg-gradient-to-b from-gray-50 via-white to-white overflow-hidden">
-        {/* Subtle pattern */}
-        <div className="absolute inset-0 opacity-[0.03]"
-          style={{ backgroundImage: `radial-gradient(circle at 25px 25px, #4A90D9 1px, transparent 0)`, backgroundSize: '50px 50px' }}
+      <section className="relative min-h-screen flex items-center bg-warm overflow-hidden">
+        <div className="absolute inset-0 opacity-[0.04]"
+          style={{ backgroundImage: `radial-gradient(circle at 24px 24px, #1B4332 1px, transparent 0)`, backgroundSize: '48px 48px' }}
         />
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 md:pt-28 md:pb-20">
-          <div className="max-w-3xl">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-            >
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/5 border border-primary/10 text-primary text-xs font-semibold tracking-wider uppercase mb-5">
-                <FaLeaf className="text-[10px]" />
-                PAUD Berkualitas & Terpercaya
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20 w-full">
+          <div className="max-w-2xl">
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-light tracking-widest uppercase mb-6">
+                <FaLeaf className="text-xs" />
+                PAUD Berkualitas &mdash; Bandung
               </span>
             </motion.div>
-
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-[1.1] tracking-tight"
+              className="text-4xl sm:text-5xl lg:text-7xl text-gray-900 leading-[1.05] tracking-tight"
+              style={{ fontFamily: 'var(--font-display)', fontWeight: 400 }}
             >
               {heroContent.headline}
             </motion.h1>
-
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="mt-5 text-lg text-gray-500 leading-relaxed max-w-2xl"
+              className="mt-5 text-base text-gray-500 leading-relaxed max-w-xl"
             >
               {heroContent.subheadline}
             </motion.p>
-
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -75,14 +89,14 @@ export default function Home() {
             >
               <Link
                 to={heroContent.cta_primary.link}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-primary text-white font-semibold text-sm hover:bg-primary-dark transition-colors shadow-sm"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white text-sm font-semibold hover:bg-primary-dark transition-colors"
               >
                 {heroContent.cta_primary.text}
                 <FaArrowRight className="text-xs" />
               </Link>
               <Link
                 to={heroContent.cta_secondary.link}
-                className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-lg border border-gray-200 text-gray-700 font-medium text-sm hover:bg-gray-50 transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 border border-gray-300 text-gray-700 text-sm font-medium hover:bg-white transition-colors"
               >
                 {heroContent.cta_secondary.text}
               </Link>
@@ -94,63 +108,61 @@ export default function Home() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.4 }}
-            className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-px bg-gray-100 rounded-xl overflow-hidden border border-gray-100"
+            className="mt-16 flex flex-wrap gap-x-8 gap-y-4"
           >
             {heroContent.stats.map((stat) => (
-              <div key={stat.label} className="bg-white px-6 py-5">
-                <div className="text-2xl font-bold text-gray-900">{stat.number}</div>
-                <div className="mt-0.5 text-sm text-gray-500">{stat.label}</div>
+              <div key={stat.label}>
+                <div className="text-2xl font-semibold text-gray-900 tracking-tight">{stat.number}</div>
+                <div className="text-xs text-gray-500 mt-0.5 uppercase tracking-wider">{stat.label}</div>
               </div>
             ))}
           </motion.div>
         </div>
 
-        {/* Scroll indicator */}
+        {/* Scroll */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.5 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2"
         >
-          <span className="text-gray-400 text-[10px] tracking-widest uppercase font-medium">Scroll</span>
-          <motion.div animate={{ y: [0, 6, 0] }} transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}>
-            <FaChevronDown className="text-gray-300 text-sm" />
-          </motion.div>
+          <span className="text-gray-400 text-[10px] tracking-[0.2em] uppercase font-medium">Scroll</span>
         </motion.div>
       </section>
 
       {/* ===== PROGRAMS ===== */}
-      <section className="py-16 md:py-20 bg-white">
+      <section className="py-20 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <span className="section-label">Program</span>
-            <h2 className="section-title mt-2">Program Pendidikan Kami</h2>
-            <p className="mt-3 text-gray-500 max-w-xl mx-auto">
-              Tiga jenjang program yang dirancang sesuai tahap perkembangan anak
+          <div className="mb-14">
+            <span className="section-eyebrow">Program</span>
+            <h2 className="section-title mt-2">Program Pendidikan</h2>
+            <p className="section-subtitle mt-3">
+              Tiga jenjang yang dirancang sesuai tahap perkembangan anak
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
             {featuredPrograms.map((program, i) => (
               <motion.div
-                key={program.id}
+                key={program.id || i}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="card card-hover p-6"
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className="border border-gray-200 bg-white p-8"
               >
-                <div className="w-10 h-10 rounded-lg bg-primary/5 flex items-center justify-center mb-4">
-                  <FaGraduationCap className="text-primary text-lg" />
+                <div className="text-xs font-semibold text-primary-light uppercase tracking-widest mb-2">
+                  {program.age_range}
                 </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-1">{program.name}</h3>
-                <p className="text-sm text-primary font-medium mb-2">{program.age}</p>
-                <p className="text-sm text-gray-500 leading-relaxed mb-4 line-clamp-3">
+                <h3 className="text-xl mb-3" style={{ fontFamily: 'var(--font-display)' }}>
+                  {program.name}
+                </h3>
+                <p className="text-sm text-gray-500 leading-relaxed mb-6 line-clamp-3">
                   {program.description}
                 </p>
                 <Link
-                  to={`/program#${program.id}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary-dark transition-colors"
+                  to={`/program#${program.slug || program.id}`}
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-900 hover:text-primary-light transition-colors"
                 >
                   Selengkapnya <FaArrowRight className="text-[10px]" />
                 </Link>
@@ -161,85 +173,82 @@ export default function Home() {
       </section>
 
       {/* ===== NEWS ===== */}
-      <section className="py-16 md:py-20 bg-gray-50/50">
+      <section className="py-20 md:py-28 bg-warm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
             <div>
-              <span className="section-label">Berita</span>
+              <span className="section-eyebrow">Berita</span>
               <h2 className="section-title mt-2">Informasi Terbaru</h2>
             </div>
             <Link
               to="/berita"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary-dark transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-900 hover:text-primary-light transition-colors shrink-0"
             >
               Lihat Semua <FaArrowRight className="text-[10px]" />
             </Link>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {latestNews.map((article, i) => (
-              <motion.article
-                key={article.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="card card-hover overflow-hidden"
-              >
-                <div className="h-44 bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
-                  <FaImage className="text-4xl text-gray-300" />
-                </div>
-                <div className="p-5">
-                  <div className="flex items-center gap-3 text-xs text-gray-400 mb-2.5">
-                    <span className="flex items-center gap-1"><FaCalendarAlt /> {article.date}</span>
-                    <span className="flex items-center gap-1"><FaUser /> {article.author}</span>
+          {newsLoading ? <NewsSkeleton /> : (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {latestNews.map((article, i) => (
+                <motion.article
+                  key={article.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: i * 0.1 }}
+                  className="border border-gray-200 bg-white p-6"
+                >
+                  <div className="text-xs text-gray-400 mb-3">
+                    {article.date ? new Date(article.date).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : ''}
                   </div>
-                  <h3 className="font-bold text-gray-900 mb-1.5 line-clamp-2">{article.title}</h3>
-                  <p className="text-sm text-gray-500 leading-relaxed line-clamp-2">
+                  <h3 className="text-base font-medium text-gray-900 mb-2 leading-snug">{article.title}</h3>
+                  <p className="text-sm text-gray-500 leading-relaxed line-clamp-2 mb-4">
                     {article.excerpt}
                   </p>
-                </div>
-              </motion.article>
-            ))}
-          </div>
+                  <div className="flex items-center gap-2 text-xs text-gray-400">
+                    <FaUser className="text-[10px]" />
+                    <span>{article.author}</span>
+                  </div>
+                </motion.article>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
       {/* ===== GALLERY ===== */}
-      <section className="py-16 md:py-20 bg-white">
+      <section className="py-20 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
             <div>
-              <span className="section-label">Galeri</span>
+              <span className="section-eyebrow">Galeri</span>
               <h2 className="section-title mt-2">Momen Berharga</h2>
             </div>
             <Link
               to="/galeri"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary-dark transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-900 hover:text-primary-light transition-colors shrink-0"
             >
               Lihat Galeri <FaArrowRight className="text-[10px]" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-1">
             {galleryPreviews.map((item, i) => (
               <motion.div
                 key={item.id}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.3, delay: i * 0.05 }}
-                className={`relative rounded-lg overflow-hidden bg-gray-100 cursor-pointer group ${
-                  i === 0 ? 'col-span-2 row-span-2' : ''
-                }`}
+                className={`relative bg-gray-100 overflow-hidden group border border-gray-200 ${i === 0 ? 'col-span-2 row-span-2' : ''}`}
               >
-                <div className="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
-                  <FaImage className="text-3xl text-gray-300" />
-                </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                <div className="absolute bottom-0 left-0 right-0 p-3 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <p className="text-white text-xs font-medium truncate">{item.title}</p>
-                </div>
+                {item.image ? (
+                  <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
+                ) : (
+                  <div className={`${i === 0 ? 'h-80 md:h-96' : 'aspect-square'} bg-gray-100`} />
+                )}
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors" />
               </motion.div>
             ))}
           </div>
@@ -247,54 +256,48 @@ export default function Home() {
       </section>
 
       {/* ===== TESTIMONIALS ===== */}
-      <section className="py-16 md:py-20 bg-gray-50/50">
+      <section className="py-20 md:py-28 bg-warm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <span className="section-label">Testimoni</span>
+            <span className="section-eyebrow">Testimoni</span>
             <h2 className="section-title mt-2">Kata Mereka</h2>
-            <p className="mt-3 text-gray-500 max-w-xl mx-auto">
-              Apa kata orang tua tentang pengalaman mereka di TK Melati
-            </p>
           </div>
 
           {testimonials.length > 0 && (
-            <div className="max-w-3xl mx-auto">
+            <div className="max-w-2xl mx-auto text-center">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentTestimonial}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
+                  exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.3 }}
-                  className="card p-8 text-center"
                 >
-                  <div className="flex justify-center gap-0.5 mb-4">
+                  <div className="flex justify-center gap-0.5 mb-6">
                     {[...Array(5)].map((_, i) => (
-                      <FaStar key={i} className={i < testimonials[currentTestimonial].rating ? 'text-amber-400 text-sm' : 'text-gray-200 text-sm'} />
+                      <FaStar key={i} className={i < (testimonials[currentTestimonial]?.rating || 5) ? 'text-amber-400 text-sm' : 'text-gray-200 text-sm'} />
                     ))}
                   </div>
-                  <FaQuoteLeft className="text-gray-200 text-2xl mb-3 mx-auto" />
-                  <p className="text-gray-600 leading-relaxed italic mb-6">
-                    "{testimonials[currentTestimonial].text}"
+                  <FaQuoteLeft className="text-gray-200 text-3xl mb-4 mx-auto" />
+                  <p className="text-gray-600 leading-relaxed italic text-lg mb-6">
+                    "{testimonials[currentTestimonial]?.text}"
                   </p>
                   <div>
-                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-2">
-                      <span className="text-primary font-bold text-sm">{testimonials[currentTestimonial].name[0]}</span>
-                    </div>
-                    <p className="font-semibold text-gray-900 text-sm">{testimonials[currentTestimonial].name}</p>
-                    <p className="text-xs text-gray-400">Orang tua dari {testimonials[currentTestimonial].child}</p>
+                    <p className="font-medium text-gray-900">{testimonials[currentTestimonial]?.name}</p>
+                    <p className="text-sm text-gray-400 mt-0.5">
+                      Orang tua dari {testimonials[currentTestimonial]?.child}
+                    </p>
                   </div>
                 </motion.div>
               </AnimatePresence>
 
-              {/* Dots */}
-              <div className="flex justify-center gap-2 mt-6">
+              <div className="flex justify-center gap-2 mt-8">
                 {testimonials.map((_, i) => (
                   <button
                     key={i}
                     onClick={() => setCurrentTestimonial(i)}
                     className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                      i === currentTestimonial ? 'bg-primary w-5' : 'bg-gray-200 hover:bg-gray-300'
+                      i === currentTestimonial ? 'bg-gray-900 w-6' : 'bg-gray-300 hover:bg-gray-400'
                     }`}
                     aria-label={`Testimoni ${i + 1}`}
                   />
@@ -306,15 +309,17 @@ export default function Home() {
       </section>
 
       {/* ===== CTA ===== */}
-      <section className="py-16 md:py-20 bg-primary">
+      <section className="py-20 md:py-28 bg-primary">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-white font-display">Bergabunglah dengan TK Melati</h2>
-          <p className="mt-4 text-white/80 text-lg leading-relaxed max-w-2xl mx-auto">
-            Daftarkan putra-putri Anda sekarang dan jadilah bagian dari keluarga besar TK Melati.
+          <h2 className="text-3xl md:text-4xl text-white leading-tight" style={{ fontFamily: 'var(--font-display)' }}>
+            Bergabunglah dengan TK Melati
+          </h2>
+          <p className="mt-4 text-white/80 text-base leading-relaxed max-w-xl mx-auto">
+            Daftarkan putra-putri Anda dan jadilah bagian dari keluarga besar TK Melati.
           </p>
           <Link
             to="/ppdb"
-            className="inline-flex items-center gap-2 mt-8 px-6 py-3 rounded-lg bg-white text-primary font-semibold text-sm hover:bg-gray-50 transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 mt-8 px-6 py-3 bg-white text-primary text-sm font-semibold hover:bg-gray-50 transition-colors"
           >
             Daftar PPDB Online <FaArrowRight className="text-xs" />
           </Link>

@@ -46,11 +46,10 @@ export default function Testimonials() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <span className="section-label">Testimoni</span>
+            <span className="section-eyebrow">Testimoni</span>
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mt-2">
               Kata Mereka
             </h1>
-            <div className="section-divider mt-3" />
             <p className="mt-4 text-gray-500 max-w-2xl mx-auto">
               Apa kata orang tua tentang pengalaman mereka di TK Melati
             </p>

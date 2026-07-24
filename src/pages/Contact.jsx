@@ -75,11 +75,10 @@ export default function Contact() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <span className="section-label">Kontak</span>
+            <span className="section-eyebrow">Kontak</span>
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mt-2">
               Hubungi Kami
             </h1>
-            <div className="section-divider mt-3" />
             <p className="mt-4 text-gray-500 max-w-2xl mx-auto">
               Kami senang mendengar dari Anda. Hubungi kami untuk informasi lebih lanjut
             </p>

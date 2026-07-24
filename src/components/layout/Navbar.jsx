@@ -12,7 +12,7 @@ export default function Navbar() {
   const location = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -37,105 +37,97 @@ export default function Navbar() {
       aria-label="Navigasi utama"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-white/90 backdrop-blur-md border-b border-gray-100/80 shadow-sm'
+          ? 'bg-white border-b border-gray-200'
           : isHome
             ? 'bg-transparent'
-            : 'bg-white border-b border-gray-100'
+            : 'bg-white border-b border-gray-200'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-18">
+        <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2.5 group" aria-label="TK Melati - Beranda">
-            <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center group-hover:bg-primary-dark transition-colors">
-              <FaLeaf className="text-base text-white" />
+            <div className={`w-8 h-8 flex items-center justify-center transition-colors ${
+              scrolled || !isHome ? 'text-primary' : 'text-white'
+            }`}>
+              <FaLeaf className="text-xl" />
             </div>
-            <div className="flex flex-col leading-tight">
-              <span className={`text-base font-bold font-display transition-colors ${
-                scrolled || !isHome ? 'text-gray-900' : 'text-white'
-              }`}>
-                TK Melati
-              </span>
-              <span className={`text-[10px] font-medium tracking-wider transition-colors ${
-                scrolled || !isHome ? 'text-gray-400' : 'text-white/70'
-              }`}>
-                PAUD BERKUALITAS
-              </span>
-            </div>
+            <span className={`text-lg font-semibold tracking-tight transition-colors ${
+              scrolled || !isHome ? 'text-gray-900' : 'text-white'
+            }`}>
+              TK Melati
+            </span>
           </Link>
 
           {/* Desktop nav */}
-          <div className="hidden lg:flex items-center gap-0.5">
-            {/* Beranda */}
-            <Link
-              to="/"
-              className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                isActive('/')
-                  ? scrolled || !isHome ? 'text-primary bg-primary/5' : 'text-white bg-white/10'
-                  : scrolled || !isHome ? 'text-gray-600 hover:text-primary hover:bg-gray-50' : 'text-white/80 hover:text-white hover:bg-white/10'
-              }`}
-            >
-              Beranda
-            </Link>
-
-            {/* Dropdowns */}
-            {dropdowns.map(({ key, label, items }) => (
-              <div
-                key={key}
-                className="relative"
-                onMouseEnter={() => setActiveDropdown(key)}
-                onMouseLeave={() => setActiveDropdown(null)}
-              >
-                <button
-                  aria-expanded={activeDropdown === key}
-                  aria-haspopup="true"
-                  className={`flex items-center gap-1 px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                    scrolled || !isHome ? 'text-gray-600 hover:text-primary hover:bg-gray-50' : 'text-white/80 hover:text-white hover:bg-white/10'
+          <div className="hidden lg:flex items-center gap-1">
+            {navigation.filter(n => n.name !== 'PPDB').map((item) => {
+              const dropdown = dropdowns.find(d => d.key === item.name.toLowerCase());
+              if (dropdown) {
+                return (
+                  <div
+                    key={item.name}
+                    className="relative"
+                    onMouseEnter={() => setActiveDropdown(dropdown.key)}
+                    onMouseLeave={() => setActiveDropdown(null)}
+                  >
+                    <button
+                      aria-expanded={activeDropdown === dropdown.key}
+                      aria-haspopup="true"
+                      className={`px-3 py-2 text-sm font-medium transition-colors ${
+                        scrolled || !isHome
+                          ? 'text-gray-600 hover:text-gray-900'
+                          : 'text-white/80 hover:text-white'
+                      }`}
+                    >
+                      {item.name}
+                      <FaChevronDown className={`inline ml-1 text-[9px] transition-transform duration-200 ${
+                        activeDropdown === dropdown.key ? 'rotate-180' : ''
+                      }`} />
+                    </button>
+                    <AnimatePresence>
+                      {activeDropdown === dropdown.key && (
+                        <motion.div
+                          initial={{ opacity: 0, y: 4 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: 4 }}
+                          transition={{ duration: 0.12 }}
+                          className="absolute top-full left-0 mt-1 w-48 bg-white border border-gray-200 py-1"
+                        >
+                          {dropdown.items.map((sub) => (
+                            <Link
+                              key={sub.name}
+                              to={sub.path}
+                              className="block px-4 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-50 transition-colors"
+                            >
+                              {sub.name}
+                            </Link>
+                          ))}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              }
+              return (
+                <Link
+                  key={item.name}
+                  to={item.path}
+                  className={`px-3 py-2 text-sm font-medium transition-colors ${
+                    isActive(item.path)
+                      ? scrolled || !isHome ? 'text-gray-900' : 'text-white'
+                      : scrolled || !isHome
+                        ? 'text-gray-600 hover:text-gray-900'
+                        : 'text-white/80 hover:text-white'
                   }`}
                 >
-                  {label}
-                  <FaChevronDown className={`text-[10px] transition-transform duration-200 ${activeDropdown === key ? 'rotate-180' : ''}`} />
-                </button>
-                <AnimatePresence>
-                  {activeDropdown === key && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 6, scale: 0.97 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 6, scale: 0.97 }}
-                      transition={{ duration: 0.15 }}
-                      className="absolute top-full left-0 mt-1.5 w-52 bg-white rounded-xl shadow-lg border border-gray-100 py-1.5 overflow-hidden"
-                    >
-                      {items.map((item) => (
-                        <Link
-                          key={item.name}
-                          to={item.path}
-                          className="block px-4 py-2.5 text-sm text-gray-600 hover:text-primary hover:bg-gray-50 transition-colors"
-                        >
-                          {item.name}
-                        </Link>
-                      ))}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            ))}
-
-            {/* Direct link */}
-            <Link
-              to="/berita"
-              className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                isActive('/berita')
-                  ? scrolled || !isHome ? 'text-primary bg-primary/5' : 'text-white bg-white/10'
-                  : scrolled || !isHome ? 'text-gray-600 hover:text-primary hover:bg-gray-50' : 'text-white/80 hover:text-white hover:bg-white/10'
-              }`}
-            >
-              Berita
-            </Link>
-
-            {/* PPDB CTA */}
+                  {item.name}
+                </Link>
+              );
+            })}
             <Link
               to="/ppdb"
-              className="ml-3 px-4 py-2 rounded-lg text-sm font-semibold text-white bg-primary hover:bg-primary-dark shadow-sm hover:shadow transition-all duration-200"
+              className="ml-4 px-5 py-2 text-sm font-semibold text-white bg-primary hover:bg-primary-dark transition-colors"
             >
               Daftar PPDB
             </Link>
@@ -144,8 +136,8 @@ export default function Navbar() {
           {/* Mobile toggle */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className={`lg:hidden p-2 rounded-lg transition-colors ${
-              scrolled || !isHome ? 'text-gray-600 hover:bg-gray-100' : 'text-white hover:bg-white/10'
+            className={`lg:hidden p-2 transition-colors ${
+              scrolled || !isHome ? 'text-gray-600' : 'text-white'
             }`}
             aria-label={isOpen ? 'Tutup menu' : 'Buka menu'}
             aria-expanded={isOpen}
@@ -159,46 +151,35 @@ export default function Navbar() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
-            className="lg:hidden bg-white border-t border-gray-100 shadow-lg overflow-hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="lg:hidden bg-white border-t border-gray-200"
           >
             <div className="px-4 py-4 space-y-0.5 max-h-[70vh] overflow-y-auto">
-              <Link
-                to="/"
-                className={`block px-4 py-2.5 rounded-lg text-sm font-medium ${
-                  isActive('/') ? 'text-primary bg-primary/5' : 'text-gray-700 hover:bg-gray-50'
-                }`}
-              >
-                Beranda
-              </Link>
-              {dropdowns.map(({ key, label, items }) => (
-                <MobileDropdown key={key} label={label} items={items} />
-              ))}
-              <Link
-                to="/berita"
-                className={`block px-4 py-2.5 rounded-lg text-sm font-medium ${
-                  isActive('/berita') ? 'text-primary bg-primary/5' : 'text-gray-700 hover:bg-gray-50'
-                }`}
-              >
-                Berita
-              </Link>
-              <Link
-                to="/kontak"
-                className={`block px-4 py-2.5 rounded-lg text-sm font-medium ${
-                  isActive('/kontak') ? 'text-primary bg-primary/5' : 'text-gray-700 hover:bg-gray-50'
-                }`}
-              >
-                Kontak
-              </Link>
-              <div className="pt-3 mt-3 border-t border-gray-100">
+              {navigation.filter(n => n.name !== 'PPDB').map((item) => {
+                const dropdown = dropdowns.find(d => d.key === item.name.toLowerCase());
+                if (dropdown) {
+                  return <MobileDropdown key={item.name} label={item.name} items={dropdown.items} />;
+                }
+                return (
+                  <Link
+                    key={item.name}
+                    to={item.path}
+                    className={`block px-3 py-2.5 text-sm font-medium ${
+                      isActive(item.path) ? 'text-primary bg-primary/5' : 'text-gray-700 hover:bg-gray-50'
+                    }`}
+                  >
+                    {item.name}
+                  </Link>
+                );
+              })}
+              <div className="pt-3 mt-2 border-t border-gray-100">
                 <Link
                   to="/ppdb"
-                  className="block w-full text-center px-4 py-3 rounded-lg text-sm font-semibold text-white bg-primary hover:bg-primary-dark transition-colors"
+                  className="block w-full text-center px-4 py-3 text-sm font-semibold text-white bg-primary hover:bg-primary-dark transition-colors"
                 >
-                  Daftar PPDB Online
+                  Daftar PPDB
                 </Link>
               </div>
             </div>
@@ -215,7 +196,7 @@ function MobileDropdown({ label, items }) {
     <div>
       <button
         onClick={() => setOpen(!open)}
-        className="flex items-center justify-between w-full px-4 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+        className="flex items-center justify-between w-full px-3 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
       >
         {label}
         <FaChevronDown className={`text-[10px] text-gray-400 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
@@ -229,12 +210,12 @@ function MobileDropdown({ label, items }) {
             transition={{ duration: 0.2 }}
             className="overflow-hidden"
           >
-            <div className="ml-4 pl-3 border-l-2 border-gray-100 py-1 space-y-0.5">
+            <div className="ml-3 pl-3 border-l border-gray-100 py-1 space-y-0.5">
               {items.map((item) => (
                 <Link
                   key={item.name}
                   to={item.path}
-                  className="block px-4 py-2 rounded-lg text-sm text-gray-500 hover:text-primary hover:bg-gray-50 transition-colors"
+                  className="block px-3 py-2 rounded text-sm text-gray-500 hover:text-gray-900 hover:bg-gray-50 transition-colors"
                 >
                   {item.name}
                 </Link>

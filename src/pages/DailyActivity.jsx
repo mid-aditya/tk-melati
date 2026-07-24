@@ -42,11 +42,10 @@ export default function DailyActivity() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <span className="section-label">Aktivitas Harian</span>
+            <span className="section-eyebrow">Aktivitas Harian</span>
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mt-2">
               Jadwal Kegiatan Harian
             </h1>
-            <div className="section-divider mt-3" />
           </motion.div>
         </div>
       </section>
@@ -61,13 +60,12 @@ export default function DailyActivity() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <span className="section-label">
+            <span className="section-eyebrow">
               Daily Routine
             </span>
             <h2 className="section-title mt-2">
               Alur Kegiatan Sehari-hari
             </h2>
-            <div className="section-divider mt-3" />
             <p className="text-gray-500 max-w-2xl mx-auto mt-4">
               Setiap hari di TK Melati dirancang untuk memberikan pengalaman belajar yang
               menyenangkan, terstruktur, dan penuh makna
@@ -155,7 +153,6 @@ export default function DailyActivity() {
             <h2 className="section-title mt-2">
               Ringkasan Kegiatan
             </h2>
-            <div className="section-divider mt-3" />
           </motion.div>
 
           <div className="grid md:grid-cols-3 gap-6">

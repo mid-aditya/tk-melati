@@ -42,11 +42,10 @@ export default function Profile() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <span className="section-label">Tentang Kami</span>
+            <span className="section-eyebrow">Tentang Kami</span>
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mt-2">
               Profil TK Melati
             </h1>
-            <div className="section-divider mt-3" />
             <p className="mt-4 text-gray-500 max-w-2xl mx-auto">
               {vision}
             </p>
@@ -64,13 +63,12 @@ export default function Profile() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <span className="section-label">
+            <span className="section-eyebrow">
               Perjalanan Kami
             </span>
             <h2 className="section-title mt-2">
               Sejarah TK Melati
             </h2>
-            <div className="section-divider mt-3" />
           </motion.div>
 
           <div className="relative max-w-4xl mx-auto">
@@ -216,7 +214,6 @@ export default function Profile() {
             <h2 className="section-title mt-2">
               Struktur Organisasi Sekolah
             </h2>
-            <div className="section-divider mt-3" />
           </motion.div>
 
           <div className="max-w-4xl mx-auto">
@@ -315,13 +312,12 @@ export default function Profile() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <span className="section-label">
+            <span className="section-eyebrow">
               Tenaga Pendidik
             </span>
             <h2 className="section-title mt-2">
               Guru & Tenaga Pendidik
             </h2>
-            <div className="section-divider mt-3" />
             <p className="mt-4 text-gray-500 max-w-2xl mx-auto">
               Tenaga pendidik profesional yang berdedikasi tinggi dalam mendampingi tumbuh kembang anak
             </p>
@@ -381,7 +377,6 @@ export default function Profile() {
             <h2 className="section-title mt-2">
               Fasilitas Kami
             </h2>
-            <div className="section-divider mt-3" />
             <p className="mt-4 text-gray-500 max-w-2xl mx-auto">
               Lingkungan belajar yang nyaman, aman, dan mendukung perkembangan anak
             </p>

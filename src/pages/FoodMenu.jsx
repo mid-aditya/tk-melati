@@ -69,11 +69,10 @@ export default function FoodMenu() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <span className="section-label">Menu Makanan</span>
+            <span className="section-eyebrow">Menu Makanan</span>
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mt-2">
               Menu Makanan Mingguan
             </h1>
-            <div className="section-divider mt-3" />
           </motion.div>
         </div>
       </section>
@@ -116,13 +115,12 @@ export default function FoodMenu() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <span className="section-label">
+            <span className="section-eyebrow">
               Jadwal Menu
             </span>
             <h2 className="section-title mt-2">
               Menu Makanan Minggu Ini
             </h2>
-            <div className="section-divider mt-3" />
             <p className="text-gray-500 max-w-2xl mx-auto mt-4">
               Menu disusun oleh ahli gizi untuk memastikan kebutuhan nutrisi anak terpenuhi
             </p>

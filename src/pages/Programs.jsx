@@ -24,11 +24,10 @@ export default function Programs() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <span className="section-label">Program Pendidikan</span>
+            <span className="section-eyebrow">Program Pendidikan</span>
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mt-2">
               Program Belajar
             </h1>
-            <div className="section-divider mt-3" />
           </motion.div>
         </div>
       </section>
@@ -74,7 +73,6 @@ export default function Programs() {
             <h2 className="section-title mt-2">
               Jadwal Kegiatan Harian
             </h2>
-            <div className="section-divider mt-3" />
           </motion.div>
 
           {/* Activity tabs */}
@@ -118,7 +116,6 @@ export default function Programs() {
             <h2 className="section-title mt-2">
               Program Lengkap
             </h2>
-            <div className="section-divider mt-3" />
           </motion.div>
 
           <div className="grid md:grid-cols-3 gap-8">

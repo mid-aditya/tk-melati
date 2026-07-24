@@ -51,11 +51,10 @@ export default function VirtualTour() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <span className="section-label">Virtual Tour</span>
+            <span className="section-eyebrow">Virtual Tour</span>
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mt-2">
               Jelajahi TK Melati
             </h1>
-            <div className="section-divider mt-3" />
           </motion.div>
         </div>
       </section>
@@ -70,13 +69,12 @@ export default function VirtualTour() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <span className="section-label">
+            <span className="section-eyebrow">
               Lingkungan Sekolah
             </span>
             <h2 className="section-title mt-2">
               Jelajahi Setiap Sudut Sekolah
             </h2>
-            <div className="section-divider mt-3" />
             <p className="text-gray-500 max-w-2xl mx-auto mt-4">
               Klik salah satu area untuk melihat tampilan lebih detail
             </p>

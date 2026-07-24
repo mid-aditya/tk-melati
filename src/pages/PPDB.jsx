@@ -81,11 +81,10 @@ export default function PPDB() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <span className="section-label">Penerimaan Peserta Didik Baru</span>
+            <span className="section-eyebrow">Penerimaan Peserta Didik Baru</span>
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mt-2">
               PPDB {ppdbData.currentYear}
             </h1>
-            <div className="section-divider mt-3" />
           </motion.div>
         </div>
       </section>
@@ -100,13 +99,12 @@ export default function PPDB() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <span className="section-label">
+            <span className="section-eyebrow">
               Alur Pendaftaran
             </span>
             <h2 className="section-title mt-2">
               Langkah-Langkah Pendaftaran
             </h2>
-            <div className="section-divider mt-3" />
             <p className="text-gray-500 max-w-2xl mx-auto mt-4">
               Ikuti langkah-langkah berikut untuk mendaftarkan buah hati Anda di TK Melati
             </p>
@@ -174,7 +172,6 @@ export default function PPDB() {
             <h2 className="section-title mt-2">
               Persyaratan Pendaftaran
             </h2>
-            <div className="section-divider mt-3" />
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -214,7 +211,6 @@ export default function PPDB() {
             <h2 className="section-title mt-2">
               Tabel Biaya Pendidikan
             </h2>
-            <div className="section-divider mt-3" />
           </motion.div>
 
           <motion.div
@@ -272,13 +268,12 @@ export default function PPDB() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <span className="section-label">
+            <span className="section-eyebrow">
               Formulir Pendaftaran
             </span>
             <h2 className="section-title mt-2">
               Pendaftaran Online
             </h2>
-            <div className="section-divider mt-3" />
             <p className="text-gray-500 max-w-2xl mx-auto mt-4">
               Isi formulir di bawah untuk mendaftarkan buah hati Anda secara online
             </p>
@@ -538,7 +533,6 @@ export default function PPDB() {
             <h2 className="section-title mt-2">
               Upload Persyaratan
             </h2>
-            <div className="section-divider mt-3" />
             <p className="text-gray-500 max-w-2xl mx-auto mt-4">
               Unggah dokumen persyaratan pendaftaran dalam format PDF/JPG/PNG (maks. 2MB per file)
             </p>
@@ -604,7 +598,6 @@ export default function PPDB() {
             <h2 className="section-title mt-2">
               Metode Pembayaran
             </h2>
-            <div className="section-divider mt-3" />
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -642,13 +635,12 @@ export default function PPDB() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <span className="section-label">
+            <span className="section-eyebrow">
               Lacak Status
             </span>
             <h2 className="section-title mt-2">
               Cek Status Pendaftaran
             </h2>
-            <div className="section-divider mt-3" />
             <p className="text-gray-500 max-w-2xl mx-auto mt-4">
               Masukkan NIS (Nomor Induk Siswa) untuk mengecek status pendaftaran Anda
             </p>
