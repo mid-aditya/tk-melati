@@ -1,0 +1,108 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Article {
+  id        String   @id @default(cuid())
+  title     String
+  slug      String   @unique
+  excerpt   String
+  content   String
+  image     String?
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Teacher {
+  id    String @id @default(cuid())
+  name  String
+  title String
+  photo String?
+  bio   String?
+}
+
+model Facility {
+  id          String @id @default(cuid())
+  name        String
+  slug        String @unique
+  description String?
+  icon        String?
+  image       String?
+}
+
+model Extracurricular {
+  id          String @id @default(cuid())
+  name        String
+  slug        String @unique
+  description String?
+  icon        String?
+  image       String?
+}
+
+model Event {
+  id        String   @id @default(cuid())
+  title     String
+  date      DateTime
+  type      String   // "academic" | "holiday" | "exam" | "other"
+  createdAt DateTime @default(now())
+}
+
+model GalleryItem {
+  id          String @id @default(cuid())
+  image       String
+  caption     String?
+  category    String? // "kegiatan" | "fasilitas" | "siswa"
+  createdAt   DateTime @default(now())
+}
+
+model SchoolStat {
+  id    String @id @default(cuid())
+  label String @unique
+  value String
+}
+
+model InstagramPost {
+  id        String   @id
+  imageUrl  String
+  caption   String?
+  permalink String
+  timestamp DateTime @default(now())
+}
+
+model SiteConfig {
+  id            String @id @default("default")
+  schoolName    String @default("Taman Kanak-kanak Melati")
+  address       String @default("Kp. Cipayung Girang RT 002 RW 006, Ds. Cipayung, Kec. Megamendung, Kab. Bogor")
+  phone         String @default("089673348218")
+  email         String @default("tk.melati1978@gmail.com")
+  whatsapp      String @default("6289673348218")
+  instagramUrl  String @default("https://www.instagram.com/tk_melati_cipayunggirang")
+  youtubeUrl    String @default("https://www.youtube.com/@tkmelati1978")
+  tiktokUrl     String @default("https://www.tiktok.com/@tkmelati.cipayunggirang")
+  principalName String @default("Ahmad Hidayat Ali, M.Pd")
+  welcomeMsg    String @default("Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.")
+  updatedAt     DateTime @updatedAt
+}
+
+model Slide {
+  id        String   @id @default(cuid())
+  title     String
+  subtitle  String?
+  image     String
+  link      String?
+  sortOrder Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model AdminUser {
+  id       String @id @default(cuid())
+  username String @unique
+  password String
+}
