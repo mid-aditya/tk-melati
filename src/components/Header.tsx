@@ -6,13 +6,15 @@ import Link from "next/link";
 const navLinks = [
   { href: "/", label: "Beranda" },
   { href: "/profil-kami", label: "Profil Kami" },
+  { href: "/sambutan-kepala-sekolah", label: "Sambutan Kepsek" },
   { href: "/agenda-kami", label: "Agenda" },
-  { href: "/fasilitas-sekolah", label: "Fasilitas" },
   { href: "/informasi", label: "Informasi" },
+  { href: "/staf-pengajar", label: "Staf Pengajar" },
+  { href: "/fasilitas-sekolah", label: "Fasilitas" },
   { href: "/ekstrakurikuler", label: "Ekstrakurikuler" },
   { href: "/galeri-sekolah", label: "Galeri" },
-  { href: "/kontak", label: "Kontak" },
   { href: "/kelulusan", label: "Kelulusan" },
+  { href: "/kontak", label: "Kontak" },
 ];
 
 export default function Header() {
@@ -38,11 +40,11 @@ export default function Header() {
       <nav className="main-nav navbar navbar-expand-lg navbar-light">
         <div className="container">
           <Link className="navbar-brand d-flex align-items-center gap-2" href="/">
-            <span className="fw-bold" style={{color:'#003D7A',fontSize:'1.15rem'}}>TK Melati</span>
+            <span className="fw-bold" style={{color:'#0B2E5E',fontSize:'1.15rem'}}>TK Melati</span>
           </Link>
 
           <button className="navbar-toggler border-0" type="button" onClick={() => setOpen(!open)} aria-label="Toggle navigation">
-            <i className={`fas ${open ? 'fa-times' : 'fa-bars'} fs-5`} style={{color:'#003D7A'}}></i>
+            <i className={`fas ${open ? 'fa-times' : 'fa-bars'} fs-5`} style={{color:'#0B2E5E'}}></i>
           </button>
 
           <div className={`collapse navbar-collapse ${open ? 'show' : ''}`}>

@@ -109,16 +109,19 @@ export default function AdminPage() {
 
   if (!authed) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-100">
+      <div className="min-h-screen flex items-center justify-center" style={{background:'linear-gradient(135deg, #0B2E5E 0%, #14508C 100%)'}}>
         <div className="bg-white p-8 rounded-2xl shadow-lg w-full max-w-sm">
           <div className="flex items-center justify-center w-14 h-14 bg-navy rounded-full mx-auto mb-4">
             <Lock size={24} className="text-white" />
           </div>
-          <h1 className="text-center text-navy font-bold text-xl mb-6">Admin TK Melati</h1>
+          <h1 className="text-center text-navy font-bold text-xl mb-1">Admin TK Melati</h1>
+          <p className="text-center text-gray-400 text-xs mb-6">Masuk ke panel administrasi</p>
           {error && <p className="text-red text-sm mb-3 text-center">{error}</p>}
-          <input type="text" placeholder="Username" value={username} onChange={(e) => setUsername(e.target.value)} className="w-full px-4 py-2.5 border border-gray-300 rounded-lg mb-3 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20" />
-          <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleLogin()} className="w-full px-4 py-2.5 border border-gray-300 rounded-lg mb-4 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20" />
-          <button onClick={handleLogin} className="w-full bg-navy text-white py-2.5 rounded-lg font-semibold hover:bg-navy-dark transition-all">Masuk</button>
+          <form onSubmit={(e) => { e.preventDefault(); handleLogin(); }}>
+            <input type="text" placeholder="Username" value={username} onChange={(e) => setUsername(e.target.value)} className="w-full px-4 py-2.5 border border-gray-300 rounded-lg mb-3 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20" autoComplete="username" />
+            <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full px-4 py-2.5 border border-gray-300 rounded-lg mb-4 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20" autoComplete="current-password" />
+            <button type="submit" className="w-full bg-navy text-white py-2.5 rounded-lg font-semibold hover:bg-navy-dark transition-all">Masuk</button>
+          </form>
           <p className="text-xs text-center text-gray-400 mt-4">Default: admin / admin123</p>
         </div>
       </div>
