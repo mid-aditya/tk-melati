@@ -85,8 +85,9 @@ model SiteConfig {
   instagramUrl  String @default("https://www.instagram.com/tk_melati_cipayunggirang")
   youtubeUrl    String @default("https://www.youtube.com/@tkmelati1978")
   tiktokUrl     String @default("https://www.tiktok.com/@tkmelati.cipayunggirang")
-  principalName String @default("Ahmad Hidayat Ali, M.Pd")
-  welcomeMsg    String @default("Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.")
+  principalName   String @default("Ahmad Hidayat Ali, M.Pd")
+  principalPhoto  String?
+  welcomeMsg      String @default("Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.")
   updatedAt     DateTime @updatedAt
 }
 

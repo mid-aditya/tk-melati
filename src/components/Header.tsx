@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const navLinks = [
   { href: "/", label: "Beranda" },
@@ -19,6 +20,12 @@ const navLinks = [
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  const isActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    return pathname.startsWith(href);
+  };
 
   return (
     <>
@@ -51,7 +58,7 @@ export default function Header() {
             <ul className="navbar-nav mx-auto">
               {navLinks.map((link) => (
                 <li className="nav-item" key={link.href}>
-                  <Link className="nav-link" href={link.href} onClick={() => setOpen(false)}>
+                  <Link className={`nav-link ${isActive(link.href) ? "active" : ""}`} href={link.href} onClick={() => setOpen(false)}>
                     {link.label}
                   </Link>
                 </li>

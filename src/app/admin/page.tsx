@@ -453,6 +453,13 @@ export default function AdminPage() {
                   <input placeholder="URL TikTok" value={config.tiktokUrl || ""} onChange={(e) => setConfig({ ...config, tiktokUrl: e.target.value })} className="px-4 py-2 border border-gray-300 rounded-lg text-sm" />
                 </div>
                 <input placeholder="Nama Kepala Sekolah" value={config.principalName || ""} onChange={(e) => setConfig({ ...config, principalName: e.target.value })} className="px-4 py-2 border border-gray-300 rounded-lg text-sm" />
+                <input placeholder="URL Foto Kepala Sekolah" value={config.principalPhoto || ""} onChange={(e) => setConfig({ ...config, principalPhoto: e.target.value })} className="px-4 py-2 border border-gray-300 rounded-lg text-sm" />
+                {config.principalPhoto && (
+                  <div className="flex items-center gap-3 mt-1">
+                    <img src={config.principalPhoto} alt="Foto Kepsek" className="w-16 h-16 rounded-full object-cover border-2 border-gray-200" />
+                    <span className="text-xs text-gray-400">Preview foto kepala sekolah</span>
+                  </div>
+                )}
                 <textarea placeholder="Sambutan / Welcome Message" value={config.welcomeMsg || ""} onChange={(e) => setConfig({ ...config, welcomeMsg: e.target.value })} rows={4} className="px-4 py-2 border border-gray-300 rounded-lg text-sm" />
               </div>
               <button onClick={async () => {

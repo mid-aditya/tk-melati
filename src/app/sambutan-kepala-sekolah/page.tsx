@@ -28,15 +28,19 @@ export default async function WelcomePage() {
           {/* Photo section */}
           <div className="relative h-72 md:h-80 bg-gradient-to-br from-blue-50 to-blue-100 overflow-hidden">
             <img
-              src="https://picsum.photos/seed/kepsek-tk-melati/960/400"
+              src={config.principalPhoto || "https://picsum.photos/seed/kepsek-tk-melati/960/400"}
               alt="Kepala Sekolah TK Melati"
               className="w-full h-full object-cover"
             />
             <div className="absolute bottom-0 left-0 right-0 h-28 bg-gradient-to-t from-white to-transparent"></div>
             {/* Name badge */}
             <div className="absolute bottom-5 left-6 md:left-8 flex items-center gap-3.5">
-              <div className="w-14 h-14 rounded-full bg-navy flex items-center justify-center shadow-lg border-[3px] border-white shrink-0">
-                <i className="fas fa-user text-white text-lg"></i>
+              <div className="w-14 h-14 rounded-full bg-navy flex items-center justify-center shadow-lg border-[3px] border-white shrink-0 overflow-hidden">
+                {config.principalPhoto ? (
+                  <img src={config.principalPhoto} alt={config.principalName || "Kepsek"} className="w-full h-full object-cover" />
+                ) : (
+                  <i className="fas fa-user text-white text-lg"></i>
+                )}
               </div>
               <div>
                 <div className="text-navy font-bold text-lg">{config.principalName || "Kepala Sekolah"}</div>
@@ -71,8 +75,12 @@ export default async function WelcomePage() {
 
             {/* Signature */}
             <div className="flex items-center gap-3.5 p-4 bg-gray-50 rounded-xl border border-gray-100">
-              <div className="w-11 h-11 rounded-full bg-navy flex items-center justify-center shrink-0">
-                <i className="fas fa-pen-fancy text-amber-400 text-sm"></i>
+              <div className="w-11 h-11 rounded-full bg-navy flex items-center justify-center shrink-0 overflow-hidden">
+                {config.principalPhoto ? (
+                  <img src={config.principalPhoto} alt={config.principalName || "Kepsek"} className="w-full h-full object-cover" />
+                ) : (
+                  <i className="fas fa-pen-fancy text-amber-400 text-sm"></i>
+                )}
               </div>
               <div>
                 <div className="text-navy font-bold text-sm">{config.principalName || "Kepala Sekolah"}</div>
