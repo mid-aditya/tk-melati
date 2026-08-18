@@ -1,4 +1,12 @@
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
+import { SESSION_COOKIE, verifySession } from "@/lib/auth";
+
+async function requireAuth() {
+  const user = verifySession((await cookies()).get(SESSION_COOKIE)?.value);
+  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  return null;
+}
 
 // Instagram Basic Display API — you need to set up a Facebook App and get
 // a long-lived user token. For now this returns a placeholder response.
@@ -10,6 +18,8 @@ const INSTAGRAM_TOKEN = process.env.INSTAGRAM_ACCESS_TOKEN || "";
 const INSTAGRAM_USER_ID = process.env.INSTAGRAM_USER_ID || "";
 
 export async function GET() {
+  const auth = await requireAuth();
+  if (auth) return auth;
   // If we have a real token, fetch from Meta Graph API
   if (INSTAGRAM_TOKEN && INSTAGRAM_USER_ID) {
     try {
@@ -35,6 +45,8 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  const auth = await requireAuth();
+  if (auth) return auth;
   // Allow manually adding Instagram posts from admin
   const body = await req.json();
   return NextResponse.json({ ok: true, message: "Instagram post data received" });

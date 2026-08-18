@@ -1,54 +1,150 @@
 import Link from "next/link";
+import { Instagram, Youtube, Music2, MapPin, Phone, Mail } from "lucide-react";
+import { prisma } from "@/lib/prisma";
+import Flower from "./Flower";
 
-export default function Footer() {
+const fallback = {
+  address: "Kp. Cipayung Girang RT 002 RW 006, Ds. Cipayung, Kec. Megamendung, Kab. Bogor",
+  phone: "089673348218",
+  email: "tk.melati1978@gmail.com",
+  instagramUrl: "https://www.instagram.com/tk_melati_cipayunggirang",
+  youtubeUrl: "https://www.youtube.com/@tkmelati1978",
+  tiktokUrl: "https://www.tiktok.com/@tkmelati.cipayunggirang",
+};
+
+export default async function Footer() {
+  const config = (await prisma.siteConfig.findFirst().catch(() => null)) || {};
+  const c = { ...fallback, ...config };
+
   return (
-    <footer className="main-footer">
-      <div className="container">
-        <div className="row g-4">
-          <div className="col-lg-4">
-            <h5>TK Melati</h5>
-            <p style={{fontSize:'0.82rem',lineHeight:1.8}}>
-              Taman Kanak-kanak Melati — lembaga pendidikan anak usia dini yang berkomitmen mencetak generasi cerdas, kreatif, dan berakhlak mulia.
+    <footer className="mt-20 border-t-2 border-ink/10 bg-paperDark">
+      <div className="mx-auto max-w-6xl px-4 py-12 md:px-6">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.4fr]">
+          {/* Brand */}
+          <div>
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-white shadow-sticker">
+                <Flower className="h-6 w-6" color="#4E7D5C" />
+              </span>
+              <span className="font-display text-xl font-bold">TK Melati</span>
+            </div>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-soft">
+              Taman Kanak-kanak Melati — tempat bermain dan belajar anak usia dini di Cipayung
+              Girang, Megamendung, Bogor. Sejak 1978.
             </p>
-            <div className="footer-social mt-3">
-              <a href="https://www.instagram.com/tk_melati_cipayunggirang" target="_blank" rel="noopener" aria-label="Instagram"><i className="fab fa-instagram"></i></a>
-              <a href="https://www.youtube.com/@tkmelati1978" target="_blank" rel="noopener" aria-label="YouTube"><i className="fab fa-youtube"></i></a>
-              <a href="https://www.tiktok.com/@tkmelati.cipayunggirang" target="_blank" rel="noopener" aria-label="TikTok"><i className="fab fa-tiktok"></i></a>
+            <div className="mt-5 flex gap-3">
+              <a
+                href={c.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-ink bg-white text-ink-soft transition-colors hover:text-leaf-dark"
+              >
+                <Instagram size={18} />
+              </a>
+              <a
+                href={c.youtubeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-ink bg-white text-ink-soft transition-colors hover:text-berry"
+              >
+                <Youtube size={18} />
+              </a>
+              <a
+                href={c.tiktokUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TikTok"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-ink bg-white text-ink-soft transition-colors hover:text-ink"
+              >
+                <Music2 size={18} />
+              </a>
             </div>
           </div>
-          <div className="col-6 col-lg-2">
-            <h5>Profil</h5>
-            <div className="d-flex flex-column gap-1">
-              <Link href="/profil-kami">Profil Sekolah</Link>
-              <Link href="/sambutan-kepala-sekolah">Sambutan Kepsek</Link>
-              <Link href="/staf-pengajar">Staf Pengajar</Link>
-              <Link href="/fasilitas-sekolah">Fasilitas</Link>
+
+          {/* Profil */}
+          <div>
+            <h3 className="font-display text-base font-bold">Profil</h3>
+            <div className="mt-4 flex flex-col gap-2.5 text-sm">
+              <Link href="/profil-kami" className="text-ink-soft transition-colors hover:text-leaf-dark">
+                Profil Sekolah
+              </Link>
+              <Link href="/sambutan-kepala-sekolah" className="text-ink-soft transition-colors hover:text-leaf-dark">
+                Sambutan Kepala Sekolah
+              </Link>
+              <Link href="/staf-pengajar" className="text-ink-soft transition-colors hover:text-leaf-dark">
+                Staf Pengajar
+              </Link>
+              <Link href="/fasilitas-sekolah" className="text-ink-soft transition-colors hover:text-leaf-dark">
+                Fasilitas
+              </Link>
+              <Link href="/ekstrakurikuler" className="text-ink-soft transition-colors hover:text-leaf-dark">
+                Ekstrakurikuler
+              </Link>
             </div>
           </div>
-          <div className="col-6 col-lg-2">
-            <h5>Informasi</h5>
-            <div className="d-flex flex-column gap-1">
-              <Link href="/informasi">Berita & Artikel</Link>
-              <Link href="/agenda-kami">Agenda</Link>
-              <Link href="/ekstrakurikuler">Ekstrakurikuler</Link>
-              <Link href="/galeri-sekolah">Galeri</Link>
+
+          {/* Informasi */}
+          <div>
+            <h3 className="font-display text-base font-bold">Informasi</h3>
+            <div className="mt-4 flex flex-col gap-2.5 text-sm">
+              <Link href="/informasi" className="text-ink-soft transition-colors hover:text-leaf-dark">
+                Berita & Artikel
+              </Link>
+              <Link href="/agenda-kami" className="text-ink-soft transition-colors hover:text-leaf-dark">
+                Agenda
+              </Link>
+              <Link href="/galeri-sekolah" className="text-ink-soft transition-colors hover:text-leaf-dark">
+                Galeri
+              </Link>
+              <Link href="/kelulusan" className="text-ink-soft transition-colors hover:text-leaf-dark">
+                Kelulusan
+              </Link>
+              <Link href="/ppdb" className="text-ink-soft transition-colors hover:text-leaf-dark">
+                Penerimaan Siswa Baru
+              </Link>
             </div>
           </div>
-          <div className="col-lg-4">
-            <h5>Kontak</h5>
-            <div style={{fontSize:'0.82rem',lineHeight:1.9}}>
-              <div><i className="fas fa-map-marker-alt me-2" style={{color:'#FFA500'}}></i>Kp. Cipayung Girang RT 002 RW 006</div>
-              <div className="ms-4">Ds. Cipayung, Kec. Megamendung, Kab. Bogor</div>
-              <div><i className="fas fa-phone-alt me-2" style={{color:'#FFA500'}}></i><a href="tel:089673348218">089673348218</a></div>
-              <div><i className="fas fa-envelope me-2" style={{color:'#FFA500'}}></i><a href="mailto:tk.melati1978@gmail.com">tk.melati1978@gmail.com</a></div>
+
+          {/* Kontak */}
+          <div>
+            <h3 className="font-display text-base font-bold">Kontak</h3>
+            <div className="mt-4 space-y-3 text-sm text-ink-soft">
+              <p className="flex gap-2.5">
+                <MapPin size={17} className="mt-0.5 shrink-0 text-berry" />
+                <span>{c.address}</span>
+              </p>
+              <p className="flex items-center gap-2.5">
+                <Phone size={17} className="shrink-0 text-berry" />
+                <a href={`tel:${c.phone}`} className="transition-colors hover:text-leaf-dark">
+                  {c.phone}
+                </a>
+              </p>
+              <p className="flex items-center gap-2.5">
+                <Mail size={17} className="shrink-0 text-berry" />
+                <a href={`mailto:${c.email}`} className="transition-colors hover:text-leaf-dark">
+                  {c.email}
+                </a>
+              </p>
             </div>
           </div>
         </div>
+
+        {/* Signature flower row */}
+        <div className="mt-12 flex items-center justify-center gap-6 opacity-50" aria-hidden="true">
+          <Flower className="h-6 w-6" color="#DE5A4C" />
+          <Flower className="h-5 w-5" color="#F0A63B" />
+          <Flower className="h-6 w-6" color="#4E7D5C" />
+          <Flower className="h-5 w-5" color="#F0A63B" />
+          <Flower className="h-6 w-6" color="#DE5A4C" />
+        </div>
       </div>
-      <div className="footer-bottom">
-        <div className="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+
+      <div className="border-t border-ink/10 py-5">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 text-xs text-ink-soft md:px-6">
           <span>© {new Date().getFullYear()} TK Melati. All rights reserved.</span>
-          <span>Dibuat dengan <i className="fas fa-heart text-danger"></i> untuk pendidikan</span>
+          <span>Dibuat dengan ♥ untuk pendidikan anak</span>
         </div>
       </div>
     </footer>

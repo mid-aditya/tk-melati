@@ -1,43 +1,92 @@
-import Link from "next/link";
+import { prisma } from "@/lib/prisma";
+import type { ReactNode } from "react";
+import PageHeader from "@/components/PageHeader";
 
-export default function PPDBPage() {
+export const dynamic = "force-dynamic";
+
+const FALLBACK =
+  "TK Melati membuka pendaftaran siswa baru untuk tahun ajaran 2025/2026. Kami menerima anak-anak usia 4–6 tahun untuk bergabung bersama kami.\n\nPersyaratan:\n- Fotokopi Akta Kelahiran\n- Fotokopi Kartu Keluarga\n- Pas foto 3×4 (2 lembar)\n- Mengisi formulir pendaftaran\n\nAlur pendaftaran:\n1. Mengambil dan mengisi formulir pendaftaran\n2. Melengkapi berkas persyaratan\n3. Verifikasi berkas oleh panitia\n4. Pengumuman hasil seleksi\n\nUntuk informasi lebih lanjut, silakan hubungi kami melalui telepon atau WhatsApp.";
+
+function renderBody(body: string): ReactNode[] {
+  const nodes: ReactNode[] = [];
+  body.split("\n\n").forEach((block, bi) => {
+    const lines = block
+      .split("\n")
+      .map((l) => l.trimEnd())
+      .filter((l) => l.trim() !== "");
+
+    let list: { type: "ul" | "ol"; lines: string[] } | null = null;
+
+    const flush = () => {
+      if (!list) return;
+      const items = list.lines.map((l, i) => (
+        <li key={i}>{list!.type === "ul" ? l.slice(2) : l.replace(/^\d+\.\s/, "")}</li>
+      ));
+      nodes.push(
+        list.type === "ul" ? (
+          <ul key={`${bi}-ul`} className="mb-4 list-inside list-disc space-y-1.5">
+            {items}
+          </ul>
+        ) : (
+          <ol key={`${bi}-ol`} className="mb-4 list-inside list-decimal space-y-1.5">
+            {items}
+          </ol>
+        )
+      );
+      list = null;
+    };
+
+    for (const line of lines) {
+      if (line.startsWith("- ")) {
+        if (list?.type !== "ul") {
+          flush();
+          list = { type: "ul", lines: [] };
+        }
+        list.lines.push(line);
+      } else if (/^\d+\.\s/.test(line)) {
+        if (list?.type !== "ol") {
+          flush();
+          list = { type: "ol", lines: [] };
+        }
+        list.lines.push(line);
+      } else {
+        flush();
+        nodes.push(<p key={`${bi}-${nodes.length}`} className="mb-4">{line}</p>);
+      }
+    }
+    flush();
+  });
+  return nodes;
+}
+
+export default async function PPDBPage() {
+  const [block, config] = await Promise.all([
+    prisma.contentBlock.findUnique({ where: { key: "ppdb" } }),
+    prisma.siteConfig.findFirst(),
+  ]);
+  const body = block?.body || FALLBACK;
+  const whatsapp = config?.whatsapp || "6289673348218";
+
   return (
-    <div className="pt-28 pb-20">
-      <div className="max-w-4xl mx-auto px-4 md:px-8">
-        <h1 className="text-navy font-bold text-3xl md:text-4xl mb-6">PSB 2025 — Penerimaan Siswa Baru</h1>
-        <div className="w-20 h-1 bg-red rounded mb-8" />
-        <div className="bg-white rounded-xl p-8 shadow-sm border border-gray-100 space-y-6">
-          <div>
-            <h2 className="text-navy font-bold text-xl mb-3">Informasi Pendaftaran</h2>
-            <p className="text-gray-600">TK Melati membuka pendaftaran siswa baru untuk tahun ajaran 2025/2026. Kami menerima anak-anak usia 4-6 tahun untuk bergabung bersama kami.</p>
-          </div>
-          <div className="grid md:grid-cols-2 gap-4">
-            <div className="bg-gray-50 rounded-xl p-5 border border-gray-100">
-              <h3 className="font-semibold text-navy mb-2">Persyaratan</h3>
-              <ul className="text-sm text-gray-600 space-y-1 list-disc list-inside">
-                <li>Fotokopi Akta Kelahiran</li>
-                <li>Fotokopi Kartu Keluarga</li>
-                <li>Pas foto 3x4 (2 lembar)</li>
-                <li>Mengisi formulir pendaftaran</li>
-              </ul>
-            </div>
-            <div className="bg-gray-50 rounded-xl p-5 border border-gray-100">
-              <h3 className="font-semibold text-navy mb-2">Alur Pendaftaran</h3>
-              <ul className="text-sm text-gray-600 space-y-1 list-disc list-inside">
-                <li>Mengambil dan mengisi formulir</li>
-                <li>Melengkapi berkas persyaratan</li>
-                <li>Verifikasi berkas</li>
-                <li>Pengumuman hasil seleksi</li>
-              </ul>
-            </div>
-          </div>
-          <div className="bg-red/5 border border-red/20 rounded-xl p-5">
-            <p className="font-semibold text-navy mb-1">Hubungi Kami</p>
-            <p className="text-sm text-gray-600">Untuk informasi lebih lanjut, silakan hubungi kami di <a href="tel:089673348218" className="text-navy hover:underline">089673348218</a> atau datang langsung ke sekolah.</p>
-          </div>
-          <Link href="https://wa.me/6289673348218" target="_blank" rel="noopener" className="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-semibold transition-all">
+    <div className="max-w-6xl mx-auto px-4 md:px-6 pb-20">
+      <PageHeader
+        eyebrow="PSB"
+        title="Penerimaan Siswa Baru"
+        description="Tahun ajaran 2025/2026"
+      />
+      <div className="max-w-3xl mx-auto">
+        <div className="paper-card p-6 md:p-8">
+          <div className="article-body">{renderBody(body)}</div>
+        </div>
+        <div className="mt-8 text-center">
+          <a
+            href={`https://wa.me/${whatsapp}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="sticker-btn rounded-xl bg-berry px-8 py-3 text-white"
+          >
             Daftar via WhatsApp
-          </Link>
+          </a>
         </div>
       </div>
     </div>

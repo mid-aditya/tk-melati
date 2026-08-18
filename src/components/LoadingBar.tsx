@@ -83,11 +83,11 @@ export default function LoadingBar() {
       <div
         style={{
           height: "100%",
-          background: "linear-gradient(90deg, #F59E0B, #FBBF24, #F59E0B)",
+          background: "linear-gradient(90deg, #4E7D5C, #F0A63B, #DE5A4C)",
           borderRadius: "0 2px 2px 0",
           transition: "width 0.25s cubic-bezier(0.16,1,0.3,1)",
           width: `${progress}%`,
-          boxShadow: progress > 0 && progress < 100 ? "0 0 10px rgba(245,158,11,0.5)" : "none",
+          boxShadow: progress > 0 && progress < 100 ? "0 0 10px rgba(78,125,92,0.5)" : "none",
           opacity: loading || progress > 0 ? 1 : 0,
         }}
       />

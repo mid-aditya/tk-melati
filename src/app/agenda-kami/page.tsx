@@ -1,29 +1,48 @@
 import { prisma } from "@/lib/prisma";
+import PageHeader from "@/components/PageHeader";
 
 export const dynamic = "force-dynamic";
 
 export default async function AgendaPage() {
   const events = await prisma.event.findMany({ orderBy: { date: "desc" } });
+
   return (
-    <div className="pt-28 pb-20">
-      <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <h1 className="text-navy font-bold text-3xl md:text-4xl mb-6">Agenda</h1>
-        <div className="w-20 h-1 bg-red rounded mb-4" />
-        <p className="text-gray-500 mb-8">Agenda kegiatan dan aktifitas sesuai dengan kalender pendidikan</p>
-        <div className="grid md:grid-cols-2 gap-4">
-          {events.map((e) => (
-            <div key={e.id} className="bg-white rounded-xl p-5 shadow-sm border border-gray-100 flex items-start gap-4">
-              <div className="text-center shrink-0">
-                <div className="text-red font-bold text-xl">{new Date(e.date).getDate()}</div>
-                <div className="text-xs text-gray-400">{new Date(e.date).toLocaleDateString("id-ID", { month: "short" })}</div>
+    <div className="max-w-6xl mx-auto px-4 md:px-6 pb-20">
+      <PageHeader
+        eyebrow="Agenda"
+        title="Agenda Kegiatan"
+        description="Agenda kegiatan sesuai kalender pendidikan"
+      />
+      <div className="max-w-3xl mx-auto space-y-4">
+        {events.length === 0 ? (
+          <div className="paper-card p-10 text-center">
+            <p className="text-ink-soft">Belum ada agenda kegiatan — segera hadir.</p>
+          </div>
+        ) : (
+          events.map((e) => (
+            <div key={e.id} className="paper-card flex items-center gap-4 p-4 md:p-5">
+              <div className="shrink-0 rounded-2xl border-2 border-ink bg-sun px-4 py-2 text-center shadow-sticker">
+                <p className="text-2xl font-bold leading-none text-ink">
+                  {new Date(e.date).getDate()}
+                </p>
+                <p className="mt-0.5 text-xs font-bold uppercase text-ink/70">
+                  {new Date(e.date).toLocaleDateString("id-ID", { month: "short" })}
+                </p>
               </div>
-              <div>
-                <p className="font-semibold text-gray-800">{e.title}</p>
-                <p className="text-xs text-gray-400 mt-1">{new Date(e.date).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}</p>
+              <div className="min-w-0">
+                <p className="font-semibold text-ink">{e.title}</p>
+                <p className="mt-0.5 text-sm text-ink-soft">
+                  {new Date(e.date).toLocaleDateString("id-ID", {
+                    weekday: "long",
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                  })}
+                </p>
               </div>
             </div>
-          ))}
-        </div>
+          ))
+        )}
       </div>
     </div>
   );

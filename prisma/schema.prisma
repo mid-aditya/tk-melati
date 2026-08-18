@@ -107,3 +107,10 @@ model AdminUser {
   username String @unique
   password String
 }
+
+model ContentBlock {
+  key       String   @id
+  title     String?
+  body      String
+  updatedAt DateTime @updatedAt
+}

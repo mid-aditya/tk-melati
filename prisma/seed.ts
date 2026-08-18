@@ -1,3 +1,4 @@
+import { hashPassword } from "../src/lib/auth";
 import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
@@ -21,13 +22,78 @@ async function main() {
     },
   });
 
+  // Content blocks
+  const contentBlocks = [
+    {
+      key: "profil",
+      title: "Profil Kami",
+      body: String.raw`TK Melati adalah lembaga pendidikan anak usia dini yang berlokasi di Kp. Cipayung Girang, Ds. Cipayung, Kec. Megamendung, Kab. Bogor.
+
+Kami berkomitmen memberikan pendidikan yang berkualitas dengan mengedepankan nilai-nilai karakter, kreativitas, dan kemandirian pada anak usia dini.
+
+Dengan tenaga pendidik yang profesional dan berpengalaman, kami menciptakan lingkungan belajar yang aman, nyaman, dan menyenangkan bagi setiap peserta didik.
+
+Visi kami adalah mencetak generasi yang cerdas, kreatif, dan berakhlak mulia. Misi kami adalah memberikan pendidikan anak usia dini yang holistik dan berkesinambungan.`,
+    },
+    {
+      key: "ppdb",
+      title: "Penerimaan Siswa Baru",
+      body: String.raw`TK Melati membuka pendaftaran siswa baru untuk tahun ajaran 2025/2026. Kami menerima anak-anak usia 4–6 tahun untuk bergabung bersama kami.
+
+Persyaratan:
+- Fotokopi Akta Kelahiran
+- Fotokopi Kartu Keluarga
+- Pas foto 3×4 (2 lembar)
+- Mengisi formulir pendaftaran
+
+Alur pendaftaran:
+1. Mengambil dan mengisi formulir pendaftaran
+2. Melengkapi berkas persyaratan
+3. Verifikasi berkas oleh panitia
+4. Pengumuman hasil seleksi
+
+Untuk informasi lebih lanjut, silakan hubungi kami melalui telepon atau WhatsApp.`,
+    },
+    {
+      key: "kelulusan",
+      title: "Informasi Kelulusan",
+      body: String.raw`Informasi mengenai kelulusan siswa TK Melati akan diumumkan melalui website ini. Silakan cek secara berkala untuk informasi terbaru.
+
+Pengumuman kelulusan akan disampaikan setelah seluruh proses pembelajaran dan evaluasi selesai.`,
+    },
+    {
+      key: "sambutan",
+      title: "Sambutan Kepala Sekolah",
+      body: String.raw`Assalamualaikum warahmatullahi wabarakatuh.
+
+Puji syukur kehadirat Allah SWT yang telah melimpahkan rahmat dan karunia-Nya kepada kita semua. Shalawat serta salam semoga tercurah kepada junjungan kita Nabi Muhammad SAW.
+
+Selamat datang di website resmi TK Melati. Website ini kami hadirkan sebagai sarana informasi dan komunikasi antara sekolah dengan orang tua siswa, alumni, dan masyarakat luas.
+
+TK Melati berkomitmen memberikan pendidikan terbaik bagi putra-putri Anda. Kami percaya setiap anak memiliki potensi unik yang perlu dikembangkan dengan pendekatan yang tepat.
+
+Dengan tenaga pendidik yang profesional dan berpengalaman, kami menciptakan lingkungan belajar yang aman, nyaman, dan menyenangkan. Melalui kurikulum yang terintegrasi dan kegiatan yang variatif, kami mengembangkan aspek kognitif, afektif, dan psikomotorik anak secara holistik.
+
+Terima kasih atas kepercayaan yang diberikan kepada kami. Mari bersama-sama kita bimbing anak-anak kita menuju masa depan yang cerah.
+
+Wassalamualaikum warahmatullahi wabarakatuh.`,
+    },
+  ];
+  for (const c of contentBlocks) {
+    await prisma.contentBlock.upsert({
+      where: { key: c.key },
+      update: { title: c.title, body: c.body },
+      create: c,
+    });
+  }
+
   // Admin user (password: admin123)
   await prisma.adminUser.upsert({
     where: { username: "admin" },
-    update: {},
+    update: { password: hashPassword("admin123") },
     create: {
       username: "admin",
-      password: "admin123",
+      password: hashPassword("admin123"),
     },
   });
 

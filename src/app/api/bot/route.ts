@@ -1,5 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
+import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
+import { SESSION_COOKIE, verifySession } from "@/lib/auth";
+
+async function requireAuth() {
+  const user = verifySession((await cookies()).get(SESSION_COOKIE)?.value);
+  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  return null;
+}
 
 const models: Record<string, any> = {
   teachers: prisma.teacher,
@@ -10,6 +18,8 @@ const models: Record<string, any> = {
   articles: prisma.article,
   galleryItems: prisma.galleryItem,
   slides: prisma.slide,
+  contentBlocks: prisma.contentBlock,
+  instagramPosts: prisma.instagramPost,
 };
 
 const searchFields: Record<string, string> = {
@@ -18,6 +28,7 @@ const searchFields: Record<string, string> = {
   facilities: "name",
   extracurriculars: "name",
   galleryItems: "caption",
+  instagramPosts: "caption",
 };
 
 const sortFields: Record<string, any> = {
@@ -25,9 +36,12 @@ const sortFields: Record<string, any> = {
   articles: { createdAt: "desc" },
   slides: { sortOrder: "asc" },
   galleryItems: { createdAt: "desc" },
+  instagramPosts: { timestamp: "desc" },
 };
 
 export async function GET(req: NextRequest) {
+  const auth = await requireAuth();
+  if (auth) return auth;
   const type = req.nextUrl.searchParams.get("type") || "teachers";
   const model = models[type];
   if (!model) return NextResponse.json({ error: "Unknown resource" }, { status: 400 });
@@ -42,6 +56,8 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const auth = await requireAuth();
+  if (auth) return auth;
   const body = await req.json();
   const type = req.nextUrl.searchParams.get("type") || (body._type || "teachers");
   const model = models[type];
@@ -59,6 +75,8 @@ export async function POST(req: NextRequest) {
 }
 
 export async function PUT(req: NextRequest) {
+  const auth = await requireAuth();
+  if (auth) return auth;
   const body = await req.json();
   const type = req.nextUrl.searchParams.get("type") || (body._type || "teachers");
   const model = models[type];
@@ -71,6 +89,8 @@ export async function PUT(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
+  const auth = await requireAuth();
+  if (auth) return auth;
   const type = req.nextUrl.searchParams.get("type") || "teachers";
   const id = req.nextUrl.searchParams.get("id");
   if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 });

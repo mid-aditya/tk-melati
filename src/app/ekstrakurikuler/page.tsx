@@ -1,31 +1,54 @@
 import { prisma } from "@/lib/prisma";
-import { Activity } from "lucide-react";
+import { Circle, Star, Trophy, Volleyball, Waves } from "lucide-react";
+import PageHeader from "@/components/PageHeader";
 
 export const dynamic = "force-dynamic";
 
+const iconColors = ["#4E7D5C", "#F0A63B", "#DE5A4C", "#8FC1D9"];
+
+function iconFor(name: string) {
+  const n = name.toLowerCase();
+  if (n.includes("renang")) return Waves;
+  if (n.includes("tenis")) return Circle;
+  if (n.includes("volly") || n.includes("voli")) return Volleyball;
+  if (n.includes("basket")) return Trophy;
+  return Star;
+}
+
 export default async function EkstrakurikulerPage() {
-  const ekskuls = await prisma.extracurricular.findMany();
+  const extracurriculars = await prisma.extracurricular.findMany();
+
   return (
-    <div className="pt-28 pb-20">
-      <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <h1 className="text-navy font-bold text-3xl md:text-4xl mb-6">Ekstrakurikuler</h1>
-        <div className="w-20 h-1 bg-red rounded mb-4" />
-        <p className="text-gray-500 mb-8">Ekstrakurikuler yang ada di Sekolah kami</p>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {ekskuls.map((e) => (
-            <div key={e.id} className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100">
-              <img src={`https://picsum.photos/seed/ekskul-${e.slug}/600/400`} alt={e.name} className="w-full h-48 object-cover" />
-              <div className="p-5">
-                <div className="flex items-center gap-2 mb-2">
-                  <Activity size={18} className="text-red" />
-                  <h3 className="font-semibold text-gray-800">{e.name}</h3>
-                </div>
-                <p className="text-sm text-gray-500">{e.description}</p>
-              </div>
-            </div>
-          ))}
+    <div className="max-w-6xl mx-auto px-4 md:px-6 pb-20">
+      <PageHeader
+        eyebrow="Kegiatan"
+        title="Ekstrakurikuler"
+        description="Kegiatan ekstrakurikuler untuk mengembangkan bakat dan minat siswa"
+      />
+      {extracurriculars.length === 0 ? (
+        <div className="paper-card mx-auto max-w-xl p-10 text-center">
+          <p className="text-ink-soft">Belum ada ekstrakurikuler — segera hadir.</p>
         </div>
-      </div>
+      ) : (
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {extracurriculars.map((e, i) => {
+            const Icon = iconFor(e.name);
+            const color = iconColors[i % iconColors.length];
+            return (
+              <div key={e.id} className="paper-card p-6">
+                <div
+                  className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-ink/10"
+                  style={{ backgroundColor: `${color}1F`, color }}
+                >
+                  <Icon size={24} />
+                </div>
+                <h3 className="font-display text-lg font-bold text-ink">{e.name}</h3>
+                <p className="mt-1.5 text-sm text-ink-soft">{e.description}</p>
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

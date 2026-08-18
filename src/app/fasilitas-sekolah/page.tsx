@@ -1,31 +1,76 @@
 import { prisma } from "@/lib/prisma";
-import { Building2 } from "lucide-react";
+import {
+  BookOpen,
+  Building2,
+  FlaskConical,
+  Monitor,
+  Moon,
+  Music,
+  Palette,
+  Trees,
+  Volleyball,
+} from "lucide-react";
+import PageHeader from "@/components/PageHeader";
 
 export const dynamic = "force-dynamic";
 
+const iconColors = ["#4E7D5C", "#F0A63B", "#DE5A4C", "#8FC1D9"];
+
+function iconFor(name: string) {
+  const n = name.toLowerCase();
+  if (n.includes("buku") || n.includes("perpustakaan")) return BookOpen;
+  if (n.includes("lab")) return FlaskConical;
+  if (n.includes("komputer")) return Monitor;
+  if (n.includes("olahraga") || n.includes("lapangan")) return Volleyball;
+  if (n.includes("seni")) return Palette;
+  if (n.includes("musik")) return Music;
+  if (n.includes("taman")) return Trees;
+  if (n.includes("masjid")) return Moon;
+  return Building2;
+}
+
 export default async function FasilitasPage() {
   const facilities = await prisma.facility.findMany();
+
   return (
-    <div className="pt-28 pb-20">
-      <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <h1 className="text-navy font-bold text-3xl md:text-4xl mb-6">Fasilitas Sekolah</h1>
-        <div className="w-20 h-1 bg-red rounded mb-4" />
-        <p className="text-gray-500 mb-8">Fasilitas sekolah yang kami miliki</p>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {facilities.map((f) => (
-            <div key={f.id} className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100">
-              <img src={`https://picsum.photos/seed/fasilitas-${f.slug}/600/400`} alt={f.name} className="w-full h-48 object-cover" />
-              <div className="p-5">
-                <div className="flex items-center gap-2 mb-2">
-                  <Building2 size={18} className="text-navy" />
-                  <h3 className="font-semibold text-gray-800">{f.name}</h3>
-                </div>
-                <p className="text-sm text-gray-500">{f.description}</p>
-              </div>
-            </div>
-          ))}
+    <div className="max-w-6xl mx-auto px-4 md:px-6 pb-20">
+      <PageHeader
+        eyebrow="Fasilitas"
+        title="Fasilitas Sekolah"
+        description="Sarana dan prasarana untuk mendukung kegiatan belajar mengajar"
+      />
+      {facilities.length === 0 ? (
+        <div className="paper-card mx-auto max-w-xl p-10 text-center">
+          <p className="text-ink-soft">Belum ada fasilitas — segera hadir.</p>
         </div>
-      </div>
+      ) : (
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {facilities.map((f, i) => {
+            const Icon = iconFor(f.name);
+            const color = iconColors[i % iconColors.length];
+            return (
+              <div key={f.id} className="paper-card overflow-hidden">
+                {f.image ? (
+                  <img src={f.image} alt={f.name} className="h-44 w-full object-cover" />
+                ) : (
+                  <div className="px-6 pt-6">
+                    <div
+                      className="flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-ink/10"
+                      style={{ backgroundColor: `${color}1F`, color }}
+                    >
+                      <Icon size={24} />
+                    </div>
+                  </div>
+                )}
+                <div className="p-6">
+                  <h3 className="font-display text-lg font-bold text-ink">{f.name}</h3>
+                  <p className="mt-1.5 text-sm text-ink-soft">{f.description}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
